@@ -244,6 +244,8 @@
     <Compile Include="Cab\Out\AdressableLedStrip\AdressableLedStrip.cs" />
     <Compile Include="Cab\Out\AdressableLedStrip\LedStripOutput.cs" />
     <Compile Include="Cab\Out\AdressableLedStrip\DirectStripController.cs" />
+    <Compile Include="Cab\Out\AdressableLedStrip\PinscapePicoMX\PinscapePicoMX.cs" />
+    <Compile Include="Cab\Out\AdressableLedStrip\PinscapePicoMX\PinscapePicoMXAutoConfigurator.cs" />
     <Compile Include="Cab\Out\AdressableLedStrip\TeensyStripController.cs" />
     <Compile Include="Cab\Out\AdressableLedStrip\UMXController\UMXController.cs" />
     <Compile Include="Cab\Out\AdressableLedStrip\UMXController\UMXControllerAutoConfigurator.cs" />

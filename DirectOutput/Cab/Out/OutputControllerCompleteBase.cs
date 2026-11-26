@@ -400,12 +400,11 @@ namespace DirectOutput.Cab.Out
 
                 while (KeepUpdaterThreadAlive)
                 {
-                    byte[] ValuesToSend = new byte[0];
+                    byte[] ValuesToSend = new byte[OutputValues.Length];
                     lock (ValueChangeLocker)
                     {
-                        ValuesToSend = (byte[])OutputValues.Clone();
+                        Array.Copy(OutputValues, ValuesToSend, OutputValues.Length);
                     }
-
 
                     bool UpdateOK = true;
                     for (int i = 0; i < 1; i++)

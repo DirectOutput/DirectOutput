@@ -500,6 +500,10 @@ namespace DirectOutput.Cab.Out.PSPico
 						//   [37..44]  = Pico hardware ID (opaque 8-byte binary string)
 						//   [45..46]  = Number of output ports, UINT16, little-endian
 						//   [47..48]  = Plunger type, UINT16, little-endian; possible values are defined in the interface spec
+						//   [49..50]  = LedWiz unit mask, UINT16 (for legacy LedWiz clients only, not used in DOF)
+						//   [51]      = Nudge accelerometer range, in Earth gravity ("g") units
+						//   [52..54]  = Firmware version, as major.minor.patch, one byte each
+						//   [55]      = DOF MX unit number, 30-39, valid only if MX effects are configured, zero otherwise
 						//
 						unitNo = buf[2];
 						unitName = Encoding.GetEncoding("ISO-8859-1").GetString(buf, 3, 32).TrimEnd('\0');
@@ -507,6 +511,10 @@ namespace DirectOutput.Cab.Out.PSPico
 						hardwareID = string.Join("", new ArraySegment<byte>(buf, 37, 8).Select(b => b.ToString("X2")));
 						numOutputs = ParseReportU16(buf, 45);
 						plungerType = ParseReportU16(buf, 47);
+						ledWizUnitMask = ParseReportU16(buf, 49);
+						nudgeRange = buf[51];
+						firmwareVersion = $"{buf[52]}.{buf[53]}.{buf[54]}";
+						mxLedWizEquivUnitNum = buf[55];
 
 						// report it in the log
 						Log.Write("Pinscape Pico discovery found unit #{0} ({1}), {2} output ports, Pico hardware ID {3}, protocol version {4}".Build(
@@ -554,7 +562,7 @@ namespace DirectOutput.Cab.Out.PSPico
 
 			// Parse a UINT16 from a HID report.  All integers in Pinscape Pico feedback
 			// controller interface reports are encoded in little-endian format.
-			ushort ParseReportU16(byte[] buf, int index)
+			public ushort ParseReportU16(byte[] buf, int index)
 			{
 				return (ushort)((ushort)buf[index] | (((ushort)buf[index + 1]) << 8));
 			}
@@ -730,6 +738,15 @@ namespace DirectOutput.Cab.Out.PSPico
 				return WriteUSB(desc, buf, 100);
 			}
 
+			public bool DeviceRequest(string desc, byte commandId, byte[] data)
+			{
+				byte[] buf = new byte[outputReportByteLength];
+				buf[0] = commandId;
+				buf[1] = commandId;
+				data.CopyTo(buf, 2);
+				return WriteUSB(desc, buf, 100);
+			}
+
 			public IntPtr fp;                       // file handle to USB device
 			public string path;                     // device file system path
 			public string name;                     // product name string reported by device
@@ -741,7 +758,11 @@ namespace DirectOutput.Cab.Out.PSPico
 			public String unitName;                 // Pinscape Pico unit name, from device info query
 			public String hardwareID;               // Pico hardware ID, as a 16-hex-digit number encoded from the binary byte string
 			public int plungerType;                 // plunger type code
+			public int ledWizUnitMask;              // legacy LedWiz interface unit mask (not used in DOF)
+			public int nudgeRange;                  // accelerometer range, in Earth gravity ("g") units
 			public int numOutputs;                  // number of output ports, from device info query
+			public string firmwareVersion;          // firmware version, in major.minor.patch format
+			public int mxLedWizEquivUnitNum;                   // DOF MX unit number, 30-39; 0 if MX effects aren't configured
 			public byte inputReportId;              // HID report ID for input report (device to host)
 			public byte outputReportByteLength;     // HID input report byte length (including HID report ID prefix byte)
 			public byte outputReportId;             // HID report ID for output report (host to device)
@@ -812,19 +833,67 @@ namespace DirectOutput.Cab.Out.PSPico
 						HIDImports.HidP_GetCaps(preparsedData, ref caps);
 
 						// The Feedback Controller interface is defined as a private
-						// vendor-defined interface, Usage Page 0x06 (Generic Device),
-						// usage 0x00 (Undefined), and it has 64-byte IN/OUT reports.
-						if (caps.UsagePage == 0x06 && caps.Usage == 0x00
-							&& caps.InputReportByteLength == 64 && caps.OutputReportByteLength == 64)
+						// vendor-defined interface, with one of the following HID
+						// Usage signatures:
+						//
+						//   Usage Page 0x0006 (Generic Device), Usage 0x00 (Undefined)
+						//   Usage Page 0xFF06 (Vendor-Defined), Usage 0x01
+						//
+						// These Usage codes aren't uniquely reserved in the official
+						// HID specifications for the Pinscape Pico Feedback Controller
+						// Interface, so it's possible that devices from other vendors
+						// could expose unrelated interfaces with identical Usage
+						// signatures.  In most cases, this wouldn't matter, since we
+						// could positively identify the device type itself from the
+						// USB VID/PID codes; but this isn't possible with Pinscape
+						// Pico, since the VID/PID codes are fully user-configurable.
+						// We therefore have to rely on the interface signature to be
+						// sure we actually have a Pinscape Feedback Controller here.
+						// To avoid false positives on the usage code, also check the
+						// report sizes: the Feedback Controller interface has 64-byte
+						// IN and OUT report sizes.  If these initial checks pass, we
+						// will proceed to check the interface's Usage String, which
+						// will positively identify it as a Feedback Controller (or
+						// positively identify it as NOT a Feedback Controller, in
+						// the event that the initial tests do in fact yield a false
+						// positive).
+						//
+						// The reason we must check two Usage signatures (0x06/0x00,
+						// 0xFF06/0x01) is that the first signature, which was
+						// originally the only signature, creates problems on newer
+						// versions of MacOS, where a privileged OS subsystem takes
+						// exclusive control of any HID device with a Usage code
+						// in the non-vendor range, preventing user-space programs
+						// from accessing (or even enumerating) the device.  To
+						// work around this MacOS issue, the interface definition
+						// was later modified to allow the second signature, which
+						// is in the HID Usage range reserved for Vendor-Defined
+						// codes, which the problematic MacOS subsystem ignores.
+						// To maintain compatibility with existing deployments, the
+						// change to the interface definition allows a device to
+						// display EITHER usage code, so both codes are now valid
+						// signatures for the interface, hence host-side programs
+						// such as DOF must recognize both (and can simply treat
+						// them as equivalent).
+						if (((caps.UsagePage == 0x06 && caps.Usage == 0x00)
+							|| (caps.UsagePage == 0xFF06 && caps.Usage == 0x01))
+							&& caps.InputReportByteLength == 64 
+							&& caps.OutputReportByteLength == 64)
 						{
-							// It's a match so far, but Generic/Undefined is too vague
-							// to positively identify a Pinscape Pico; this usage code
-							// just means that it's special to the device, so other,
-							// unrelated devices could just as well have their own
-							// special interfaces.  To positively identify a Pinscape
-							// Pico Feedback Interface, we need to check the Usage
-							// String on its input interface, which is a unique string
-							// that identifies this specific interface.
+							// It's a match so far, but Generic/Undefined (or
+							// Vendor-Defined) is too vague to positively identify the
+							// Pinscape interface; this usage code just means that it's
+							// not one of the pre-defined USB HID interfaces, so other,
+							// unrelated devices could just as well use it for their
+							// own, unrelated purposes.  Fortunately, there is an
+							// additional identifier that will positive identify this
+							// as a Pinscape Pico Feedback Controller interface if
+							// present: the interface's Usage String.  The Feedback
+							// Controller interface defines a specific text string
+							// that the device must expose here; if the string is
+							// present and contains the correct text, it's virtually
+							// certain that this is a Feedback Controller interface
+							// and not some unrelated vendor-defined interface.
 							var bc = new HIDImports.HIDP_BUTTON_CAPS();
 							ushort numButtonCaps = 1;
 							uint gbStatus;
