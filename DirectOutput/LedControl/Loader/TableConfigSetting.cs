@@ -387,7 +387,7 @@ namespace DirectOutput.LedControl.Loader
                         {
                             if (E.Length > 1)
                             {
-                                if (E[0] == (char)TableElementTypeEnum.NamedElement && E.Substring(1).All(C => char.IsLetterOrDigit(C) || C == '_'))
+                                if (E[0] == (char)TableElementTypeEnum.NamedElement && E.Substring(1).All(C => char.IsLetterOrDigit(C) || C == '_' || C == '-' || C == ' '))
                                 {
                                     //Named element
                                 }
@@ -397,13 +397,14 @@ namespace DirectOutput.LedControl.Loader
                                 }
                                 else
                                 {
-                                    Log.Error("Failed: " + E);
+                                    Log.Error("Trigger parse failed: " + E);
                                     ParseOK = false;
                                     break;
                                 }
                             }
                             else
                             {
+                                Log.Error("Trigger parse failed: empty \"|\" element");
                                 ParseOK = false;
                                 break;
                             }
@@ -432,7 +433,7 @@ namespace DirectOutput.LedControl.Loader
 
             }
 
-
+            
             string[] Parts = S.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
 
@@ -749,13 +750,35 @@ namespace DirectOutput.LedControl.Loader
                 // if Parts[PartNr] starts with # and a HTML-style hex color value we assume a color.
                 else if (Regex.IsMatch(Parts[PartNr], @"^#"))
                 {
-                    if (!Regex.IsMatch(Parts[PartNr], @"^#[0-9A-Fa-f]{6,8}$"))
+					// This should be a HTML-style hex color string
+					ColorName = Parts[PartNr].ToUpper();
+					if (!Regex.IsMatch(ColorName, @"^#[0-9A-Fa-f]{6,8}$"))
                     {
-                        Log.Warning("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required".Build(Parts[PartNr]));
-                        throw new Exception("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required".Build(Parts[PartNr]));
+                        if (Regex.IsMatch(ColorName, @"^#[0-9A-Fa-f]{1,5}$"))
+                        {
+                            // short RRGGBB - append zeroes
+                            ColorName += new string('0', 7 - ColorName.Length);
+                            Log.Warning("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required; expanded to \"{1}\"".Build(Parts[PartNr], ColorName));
+                        }
+                        else if (Regex.IsMatch(ColorName, @"^#[0-9A-Fa-f]{7}$"))
+                        {
+                            // short RRGGBBAA - append zeroes
+                            ColorName += "0";
+                            Log.Warning("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required; expanded to \"{1}\"".Build(Parts[PartNr], ColorName));
+                        }
+                        else if (Regex.IsMatch(ColorName, @"^#[0-9A-Fa-f]{9,}$"))
+                        {
+                            // over-long RRGGBBAA - truncate
+                            ColorName = ColorName.Substring(0, 8);
+                            Log.Warning("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required; truncated to \"{1}\"".Build(Parts[PartNr], ColorName));
+                        }
+                        else
+                        {
+                            // just not valid
+                            Log.Warning("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required".Build(ColorName));
+                            throw new Exception("Invalid '#' HTML-style color code \"{0}\", #rrggbb or #rrggbbaa required".Build(ColorName));
+                        }
                     }
-                    // This should be a HTML-style hex color string
-                    ColorName = Parts[PartNr].ToUpper();
                 }
                 // if Parts[PartNr] contains only capital and small caps letters or underscore we assume a color
                 else if (Parts[PartNr].Length > 2 && Regex.IsMatch(Parts[PartNr], @"^[A-Za-z_]+$"))
@@ -764,9 +787,9 @@ namespace DirectOutput.LedControl.Loader
                 }
                 else
                 {
-                    Log.Warning("Cant parse the part {0} of the ledcontrol table config setting {1}".Build(Parts[PartNr], SettingData));
+                    Log.Warning("Cant parse part {0}/{1} of \"{2}\" of the ledcontrol table config setting {3}".Build(PartNr, Parts.Length, Parts[PartNr], SettingData));
 
-                    throw new Exception("Cant parse the part {0} of the ledcontrol table config setting {1}".Build(Parts[PartNr], SettingData));
+                    throw new Exception("Cant parse part {0}/{1} of the ledcontrol table config setting {2}".Build(PartNr, Parts.Length, Parts[PartNr], SettingData));
                 }
                 PartNr++;
             }
