@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DirectOutput.Cab.Out.AdressableLedStrip;
 using DirectOutput.Cab.Out.PS;
 using DirectOutput.Cab.Toys;
 using DirectOutput.Cab.Toys.LWEquivalent;
@@ -74,6 +75,9 @@ namespace DirectOutput.Cab.Out.PSPico
 								Log.Write("Added LedWizEquivalent #{0} with name {1} for Pinscape Pico #{2}, {3} output ports".Build(
 									lwe.LedWizNumber, lwe.Name, p.Number, p.NumberOfOutputs));
 							}
+
+							// configure the MX device if applicable
+							p.InitMXDevice(Cabinet, lwe);
 						}
 					}
 				}
