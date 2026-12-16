@@ -325,7 +325,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <PropertyGroup>
-    <PostBuildEvent>call "$(ProjectDir)..\Tools\VsDevCmd.bat"
+    <PostBuildEvent>call "$(DevEnvDir)..\Tools\VsDevCmd.bat"
 if "$(PlatformTarget)"=="x64" (
   tlbexp "$(TargetPath)" /out:"$(TargetDir)$(TargetName).tlb" /win64
 ) else (
