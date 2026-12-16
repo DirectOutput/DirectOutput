@@ -60,10 +60,8 @@ set MSIPath=DOFSetup\bin\%1\%2
 
 rem ===========================================================
 rem ###   Date/time to embed in zip file name
-set TempDate=
-for /f "skip=1" %%i in ('wmic os get localdatetime') do if not defined TempDate set TempDate=%%i
-set CurrDate=%TempDate:~0,8%
-set CurrTime=%TempDate:~8,6%
+set CurrDate=
+for /f "delims=" %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd"') do if not defined CurrDate set CurrDate=%%i
 
 rem ###   Zip file
 set ZipName=DirectOutput-%3-%1-%2-%CurrDate%.zip
