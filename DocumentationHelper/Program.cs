@@ -30,7 +30,7 @@ namespace DocumentationHelper
 
             }
 
-            S.WriteToFile(@"..\..\Documentation\64_Toys_BuiltIn.md");
+            S.WriteToFile(@"..\..\..\Documentation\64_Toys_BuiltIn.md");
 
 
             Types = new DirectOutput.General.TypeList(AppDomain.CurrentDomain.GetAssemblies().ToList().SelectMany(s => s.GetTypes()).Where(p => typeof(DirectOutput.FX.IEffect).IsAssignableFrom(p) && !p.IsAbstract));
