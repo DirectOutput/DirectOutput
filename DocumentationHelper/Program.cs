@@ -62,7 +62,15 @@ namespace DocumentationHelper
 
                 I.Type = T;
 
-                S += I.GetDocu();
+				try
+				{
+					S += I.GetDocu();
+				}
+				catch (Exception ex)
+				{
+                    System.Console.Out.WriteLine($"Caught exception processing output controller type {T.Name}");
+
+				}
 
             }
 
