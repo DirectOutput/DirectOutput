@@ -1,0 +1,26 @@
+<map id="DirectOutput.FX.MatrixFX.MatrixBitmapEffectBase&lt; MatrixElementType &gt;" name="DirectOutput.FX.MatrixFX.MatrixBitmapEffectBase&lt; MatrixElementType &gt;">
+<area shape="rect" id="Node000001" title="Outputs a defined part of a bitmap on a area of a matrix." alt="" coords="994,64,1171,123"/>
+<area shape="rect" id="Node000009" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_bitmap_effect.html" title="Displays a defined part of a bitmap on a area of a AnalogAlpha Matrix." alt="" coords="1234,5,1439,48"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="1185,64,1249,49,1255,48,1186,69"/>
+<area shape="rect" id="Node000010" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_bitmap_effect.html" title="The RGBAMatrixBitmapEffect displays a defined part of a bitmap on a area of a RGBAtoy Matrix." alt="" coords="1248,72,1425,115"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="1187,91,1250,93,1244,93,1187,96"/>
+<area shape="rect" id="Node000011" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_scale_bitmap_effect.html" title="The RGBAMatrixBitmapEffect displays a defined part of a bitmap in the given colors on a area of a RGB..." alt="" coords="1219,139,1453,181"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1186,118,1255,138,1249,138,1186,123"/>
+<area shape="rect" id="Node000002" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_effect_base-1-g.html" title="Base class for effects targeting a matrix of toys (e.g. addressable ledstrip)." alt="" coords="728,27,946,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="961,72,996,80,990,80,961,78"/>
+<area shape="rect" id="Node000003" href="$class_direct_output_1_1_f_x_1_1_effect_base.html" title="Abstract base class for IEffect objects. &#160;This class inherits NamedItemBase and implements IEffect." alt="" coords="496,43,680,69"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="696,53,731,56,725,56,696,59"/>
+<area shape="rect" id="Node000004" href="$class_direct_output_1_1_general_1_1_generic_1_1_named_item_base.html" title="Abstract base class for named items. &#160;Implements the name property and the necessary events." alt="" coords="251,35,448,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="463,53,498,56,493,56,464,59"/>
+<area shape="rect" id="Node000005" href="$interface_direct_output_1_1_general_1_1_generic_1_1_i_named_item.html" title="Interface for items which can be added the the NamedItemList." alt="" coords="5,64,203,107"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="217,69,253,67,248,69,219,74"/>
+<area shape="rect" id="Node000006" href="$interface_direct_output_1_1_f_x_1_1_i_effect.html" title="Common interface for all effects. &#160;If a new effect is implemented it is best to inherit from the abst..." alt="" coords="270,101,428,128"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="218,96,272,105,267,106,218,102"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="421,95,528,70,533,69,422,100"/>
+<area shape="rect" id="Node000007" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_effect.html" title=" " alt="" coords="500,93,677,136"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="444,112,502,114,496,115,444,117"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="692,88,725,82,731,81,693,93"/>
+<area shape="rect" id="Node000008" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_bitmap_effect.html" title=" " alt="" coords="748,109,926,152"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="693,119,751,125,745,125,693,124"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="941,112,991,107,996,107,942,117"/>
+</map>

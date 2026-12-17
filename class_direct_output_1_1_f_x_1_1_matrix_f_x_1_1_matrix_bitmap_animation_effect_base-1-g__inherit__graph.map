@@ -1,0 +1,26 @@
+<map id="DirectOutput.FX.MatrixFX.MatrixBitmapAnimationEffectBase&lt; MatrixElementType &gt;" name="DirectOutput.FX.MatrixFX.MatrixBitmapAnimationEffectBase&lt; MatrixElementType &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="994,80,1214,139"/>
+<area shape="rect" id="Node000009" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_bitmap_animation_effect.html" title="Displays parts of a bitmap as a animation on a matrix of AnalogAlpha elements. Check the docu on the ..." alt="" coords="1276,5,1506,64"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="1229,74,1274,65,1279,64,1230,79"/>
+<area shape="rect" id="Node000010" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_bitmap_animation_effect.html" title="The RGBAMatrixBitmapAnimationEffect displays a anmation which is based on a image file on the definea..." alt="" coords="1277,88,1505,131"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="1229,107,1279,109,1274,109,1229,112"/>
+<area shape="rect" id="Node000011" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_scale_bitmap_animation_effect.html" title="This displays a defined part of a bitmap as a animation in the given colors on a area of a RGBAtoy Ma..." alt="" coords="1262,155,1520,213"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="1229,139,1278,154,1273,154,1229,144"/>
+<area shape="rect" id="Node000002" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_effect_base-1-g.html" title="Base class for effects targeting a matrix of toys (e.g. addressable ledstrip)." alt="" coords="728,43,946,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="961,87,996,94,991,94,961,92"/>
+<area shape="rect" id="Node000003" href="$class_direct_output_1_1_f_x_1_1_effect_base.html" title="Abstract base class for IEffect objects. &#160;This class inherits NamedItemBase and implements IEffect." alt="" coords="496,59,680,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="696,69,731,72,725,72,696,75"/>
+<area shape="rect" id="Node000004" href="$class_direct_output_1_1_general_1_1_generic_1_1_named_item_base.html" title="Abstract base class for named items. &#160;Implements the name property and the necessary events." alt="" coords="251,51,448,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="463,69,498,72,493,72,464,75"/>
+<area shape="rect" id="Node000005" href="$interface_direct_output_1_1_general_1_1_generic_1_1_i_named_item.html" title="Interface for items which can be added the the NamedItemList." alt="" coords="5,80,203,123"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="217,85,253,83,248,85,219,90"/>
+<area shape="rect" id="Node000006" href="$interface_direct_output_1_1_f_x_1_1_i_effect.html" title="Common interface for all effects. &#160;If a new effect is implemented it is best to inherit from the abst..." alt="" coords="270,117,428,144"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="218,112,272,121,267,122,218,118"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="421,111,528,87,533,85,422,116"/>
+<area shape="rect" id="Node000007" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_effect.html" title=" " alt="" coords="500,109,677,152"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="444,128,502,130,496,131,444,133"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="692,104,725,98,731,97,693,109"/>
+<area shape="rect" id="Node000008" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_bitmap_effect.html" title=" " alt="" coords="748,125,926,168"/>
+<area shape="poly" id="edge10_Node000008_Node000007" title=" " alt="" coords="693,135,751,141,745,141,693,140"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="941,129,991,125,996,124,941,135"/>
+</map>

@@ -1,0 +1,317 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="11,356,94,383"/>
+<area shape="rect" id="Node000001" href="$class_direct_output_1_1_general_1_1_generic_1_1_ext_list-1-g.html" title="Extended version of the generic List class supporting events for various actions on the list." alt="" coords="148,348,345,391"/>
+<area shape="poly" id="edge47_Node000000_Node000001" title=" " alt="" coords="108,367,149,367,145,371,111,371"/>
+<area shape="rect" id="Node000002" href="$class_direct_output_1_1_f_x_1_1_assigned_effect_list.html" title="List of effects which are assigned to some other object." alt="" coords="404,248,579,291"/>
+<area shape="poly" id="edge48_Node000001_Node000002" title=" " alt="" coords="304,339,392,300,425,289,422,293,394,305,308,343"/>
+<area shape="rect" id="Node000003" href="$class_direct_output_1_1_general_1_1_generic_1_1_named_item_list-1-g.html" title="A list of uniquely named items which can be referenced by their name." alt="" coords="393,315,590,357"/>
+<area shape="poly" id="edge49_Node000001_Node000003" title=" " alt="" coords="359,352,394,348,391,351,362,356"/>
+<area shape="rect" id="Node000132" href="$class_direct_output_1_1_table_1_1_table_element_list.html" title="List of TableElement objects." alt="" coords="409,381,574,424"/>
+<area shape="poly" id="edge61_Node000001_Node000132" title=" " alt="" coords="359,383,411,390,406,393,362,387"/>
+<area shape="rect" id="Node000004" href="$class_direct_output_1_1_cab_1_1_out_1_1_output_controller_list.html" title="List of IOutputController objects." alt="" coords="669,557,860,600"/>
+<area shape="poly" id="edge50_Node000003_Node000004" title=" " alt="" coords="587,364,592,368,608,390,616,413,616,458,617,502,624,523,640,543,671,564,666,566,637,547,620,525,612,502,611,458,611,414,604,393,588,371,589,369"/>
+<area shape="rect" id="Node000006" href="$class_direct_output_1_1_cab_1_1_out_1_1_output_list.html" title="List of IOutput objects." alt="" coords="658,624,871,651"/>
+<area shape="poly" id="edge51_Node000003_Node000006" title=" " alt="" coords="588,365,592,368,612,399,620,431,620,462,615,493,611,523,611,552,619,581,640,610,661,625,656,627,636,614,615,584,606,553,605,523,610,492,614,462,615,432,608,401,588,371,589,370"/>
+<area shape="rect" id="Node000007" href="$class_direct_output_1_1_cab_1_1_overrides_1_1_table_override_settings.html" title=" " alt="" coords="671,123,858,165"/>
+<area shape="poly" id="edge52_Node000003_Node000007" title=" " alt="" coords="585,304,588,301,601,286,607,271,611,239,616,207,623,191,637,175,672,156,669,160,640,179,628,194,621,209,616,240,612,272,605,288,592,304,590,307"/>
+<area shape="rect" id="Node000008" href="$class_direct_output_1_1_cab_1_1_schedules_1_1_scheduled_settings.html" title=" " alt="" coords="668,189,861,232"/>
+<area shape="poly" id="edge53_Node000003_Node000008" title=" " alt="" coords="582,305,589,301,603,286,612,272,621,256,637,242,669,227,666,231,640,246,625,260,616,274,608,290,592,305,586,308"/>
+<area shape="rect" id="Node000009" href="$class_direct_output_1_1_cab_1_1_sequencer_1_1_sequential_output_settings.html" title=" " alt="" coords="668,256,861,299"/>
+<area shape="poly" id="edge54_Node000003_Node000009" title=" " alt="" coords="604,310,669,296,666,300,608,313"/>
+<area shape="rect" id="Node000010" href="$class_direct_output_1_1_cab_1_1_toys_1_1_toy_list.html" title="List of IToy objects." alt="" coords="664,323,865,349"/>
+<area shape="poly" id="edge55_Node000003_Node000010" title=" " alt="" coords="604,334,665,334,661,338,608,338"/>
+<area shape="rect" id="Node000011" href="$class_direct_output_1_1_f_x_1_1_effect_list.html" title="Collection of IEffect objects. Every object can only exist once in the list and every objects needs t..." alt="" coords="677,373,852,400"/>
+<area shape="poly" id="edge56_Node000003_Node000011" title=" " alt="" coords="604,355,691,371,687,374,607,359"/>
+<area shape="rect" id="Node000012" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_bitmap_shapes_1_1_shape_list.html" title=" " alt="" coords="676,424,853,467"/>
+<area shape="poly" id="edge57_Node000003_Node000012" title=" " alt="" coords="580,362,592,367,607,378,616,389,625,400,640,410,678,426,673,429,637,414,622,404,612,393,603,382,589,372,582,367"/>
+<area shape="rect" id="Node000130" href="$class_direct_output_1_1_general_1_1_bitmap_handling_1_1_fast_image_list.html" title=" " alt="" coords="670,5,859,48"/>
+<area shape="poly" id="edge58_Node000003_Node000130" title=" " alt="" coords="586,303,588,301,608,271,615,241,615,211,611,181,607,150,607,120,615,89,636,58,651,46,671,37,668,41,654,50,640,62,620,91,612,120,612,150,616,180,620,210,620,241,613,273,592,304,591,306"/>
+<area shape="rect" id="Node000013" href="$class_direct_output_1_1_general_1_1_color_1_1_color_list.html" title="List for Color objects." alt="" coords="673,491,856,533"/>
+<area shape="poly" id="edge59_Node000003_Node000013" title=" " alt="" coords="586,364,592,367,604,381,611,396,616,424,622,451,628,464,640,477,675,497,670,499,637,481,624,467,617,453,611,425,606,398,600,384,588,371,588,369"/>
+<area shape="rect" id="Node000131" href="$class_direct_output_1_1_general_1_1_curve_list.html" title=" " alt="" coords="662,72,867,99"/>
+<area shape="poly" id="edge60_Node000003_Node000131" title=" " alt="" coords="586,303,588,301,604,277,611,253,612,230,610,205,608,181,610,157,618,132,637,109,663,93,660,97,640,113,623,135,615,158,614,181,615,205,618,229,617,254,609,279,592,304,591,306"/>
+<area shape="rect" id="Node000133" title=" " alt="" coords="11,407,94,433"/>
+<area shape="poly" id="edge62_Node000133_Node000001" title=" " alt="" coords="107,404,164,389,160,393,111,407"/>
+<area shape="rect" id="Node000041" title=" " alt="" coords="719,3061,810,3088"/>
+<area shape="rect" id="Node000042" href="$class_direct_output_1_1_cab_1_1_out_1_1_f_t_d_i_chip_1_1_f_t_d_i.html" title="Class wrapper for FTD2XX.DLL." alt="" coords="958,3061,1201,3088"/>
+<area shape="poly" id="edge63_Node000041_Node000042" title=" " alt="" coords="825,3072,960,3074,954,3075,825,3077"/>
+<area shape="rect" id="Node000040" href="$class_direct_output_1_1_cab_1_1_out_1_1_l_w_1_1_led_wiz.html" title="The LedWiz is a easy to use outputcontroller with 32 outputs which all support 49 pwm levels with a P..." alt="" coords="992,2995,1166,3037"/>
+<area shape="poly" id="edge64_Node000041_Node000040" title=" " alt="" coords="824,3061,989,3033,994,3032,825,3066"/>
+<area shape="rect" id="Node000043" href="$class_direct_output_1_1_general_1_1_thread_info.html" title="This object provides information on a thread." alt="" coords="974,3112,1184,3139"/>
+<area shape="poly" id="edge65_Node000041_Node000043" title=" " alt="" coords="825,3082,995,3111,990,3111,824,3087"/>
+<area shape="rect" id="Node000134" title=" " alt="" coords="5,457,100,484"/>
+<area shape="poly" id="edge66_Node000134_Node000001" title=" " alt="" coords="91,448,205,389,202,393,96,451"/>
+<area shape="rect" id="Node000135" title=" " alt="" coords="5,1793,100,1820"/>
+<area shape="poly" id="edge68_Node000135_Node000001" title=" " alt="" coords="55,1778,240,389,244,393,60,1778"/>
+<area shape="rect" id="Node000136" href="$class_direct_output_1_1_cab_1_1_cabinet_output_list.html" title="Readonly list containing all IOutput objects of all IOutputController objects in a cabinet." alt="" coords="160,2977,332,3020"/>
+<area shape="poly" id="edge67_Node000135_Node000136" title=" " alt="" coords="54,1833,63,2071,78,2429,90,2612,106,2774,126,2897,137,2938,150,2964,163,2977,157,2977,146,2967,132,2940,121,2898,101,2774,85,2612,73,2430,57,2071,54,1838"/>
+<area shape="rect" id="Node000137" title=" " alt="" coords="29,255,76,281"/>
+<area shape="poly" id="edge69_Node000137_Node000001" title=" " alt="" coords="88,285,206,346,201,349,91,289"/>
+<area shape="rect" id="Node000138" title=" " alt="" coords="29,305,76,332"/>
+<area shape="poly" id="edge70_Node000138_Node000001" title=" " alt="" coords="89,326,164,346,160,349,92,331"/>
+<area shape="rect" id="Node000021" href="$interface_direct_output_1_1_general_1_1_generic_1_1_i_named_item.html" title="Interface for items which can be added the the NamedItemList." alt="" coords="148,2511,345,2553"/>
+<area shape="rect" id="Node000019" href="$interface_direct_output_1_1_cab_1_1_out_1_1_i_output.html" title="Common interface for outputs of any output controller. The Output class implements this interface and..." alt="" coords="394,2308,589,2335"/>
+<area shape="poly" id="edge71_Node000021_Node000019" title=" " alt="" coords="268,2497,320,2430,354,2395,391,2363,419,2346,451,2333,447,2337,422,2351,395,2367,358,2399,325,2434,273,2499"/>
+<area shape="rect" id="Node000022" href="$interface_direct_output_1_1_cab_1_1_out_1_1_i_output_controller.html" title="Common interface for all outputcontrollers. Only classes implementing this interface can be used as o..." alt="" coords="394,2511,589,2553"/>
+<area shape="poly" id="edge78_Node000021_Node000022" title=" " alt="" coords="359,2530,396,2531,391,2533,362,2534"/>
+<area shape="rect" id="Node000050" href="$class_direct_output_1_1_cab_1_1_overrides_1_1_table_override_setting.html" title=" " alt="" coords="398,2377,585,2420"/>
+<area shape="poly" id="edge113_Node000021_Node000050" title=" " alt="" coords="285,2499,335,2463,392,2430,421,2419,417,2422,394,2434,338,2468,289,2502"/>
+<area shape="rect" id="Node000051" href="$class_direct_output_1_1_cab_1_1_overrides_1_1_table_override_setting_device.html" title=" " alt="" coords="398,2444,585,2487"/>
+<area shape="poly" id="edge114_Node000021_Node000051" title=" " alt="" coords="341,2504,412,2486,408,2489,344,2508"/>
+<area shape="rect" id="Node000052" href="$class_direct_output_1_1_cab_1_1_schedules_1_1_scheduled_setting.html" title=" " alt="" coords="396,2577,588,2620"/>
+<area shape="poly" id="edge115_Node000021_Node000052" title=" " alt="" coords="341,2555,413,2576,408,2578,343,2560"/>
+<area shape="rect" id="Node000053" href="$class_direct_output_1_1_cab_1_1_schedules_1_1_scheduled_setting_device.html" title=" " alt="" coords="396,2644,588,2687"/>
+<area shape="poly" id="edge116_Node000021_Node000053" title=" " alt="" coords="286,2561,338,2596,394,2630,422,2643,417,2644,392,2634,335,2601,287,2566"/>
+<area shape="rect" id="Node000054" href="$class_direct_output_1_1_cab_1_1_sequencer_1_1_sequential_output_device.html" title=" " alt="" coords="395,2711,588,2753"/>
+<area shape="poly" id="edge117_Node000021_Node000054" title=" " alt="" coords="269,2564,323,2632,357,2666,394,2696,416,2710,411,2711,392,2701,353,2670,319,2635,269,2569"/>
+<area shape="rect" id="Node000055" href="$class_direct_output_1_1_cab_1_1_sequencer_1_1_sequential_output_setting.html" title=" " alt="" coords="395,2777,588,2820"/>
+<area shape="poly" id="edge118_Node000021_Node000055" title=" " alt="" coords="261,2565,283,2611,312,2664,349,2717,395,2763,413,2776,408,2777,391,2767,345,2721,307,2667,278,2614,261,2570"/>
+<area shape="rect" id="Node000056" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_toy.html" title="Common interface for all toy implementations. &#160;The abstract class ToyBase implements this interface." alt="" coords="400,1056,584,1083"/>
+<area shape="poly" id="edge119_Node000021_Node000056" title=" " alt="" coords="251,2495,485,1083,491,1083,256,2496"/>
+<area shape="rect" id="Node000078" href="$interface_direct_output_1_1_f_x_1_1_i_effect.html" title="Common interface for all effects. &#160;If a new effect is implemented it is best to inherit from the abst..." alt="" coords="412,1931,571,1957"/>
+<area shape="poly" id="edge151_Node000021_Node000078" title=" " alt="" coords="259,2495,315,2349,391,2160,485,1955,483,1960,395,2162,320,2350,264,2497"/>
+<area shape="rect" id="Node000121" href="$class_direct_output_1_1_general_1_1_color_1_1_r_g_b_a_color_named.html" title="This class stores information on colors used for toys (e.g. RGBLed)." alt="" coords="400,2844,583,2887"/>
+<area shape="poly" id="edge197_Node000021_Node000121" title=" " alt="" coords="256,2566,275,2625,302,2695,341,2768,366,2801,395,2830,412,2843,407,2844,391,2834,362,2804,337,2771,297,2698,270,2627,255,2571"/>
+<area shape="rect" id="Node000123" href="$class_direct_output_1_1_general_1_1_color_1_1_r_g_b_color_named.html" title="Named RGBColor object." alt="" coords="400,2911,583,2953"/>
+<area shape="poly" id="edge198_Node000021_Node000123" title=" " alt="" coords="258,2566,285,2647,318,2746,357,2837,376,2873,395,2897,411,2910,405,2910,391,2901,372,2876,352,2840,313,2748,279,2649,257,2571"/>
+<area shape="rect" id="Node000015" href="$class_direct_output_1_1_general_1_1_generic_1_1_named_item_base.html" title="Abstract base class for named items. &#160;Implements the name property and the necessary events." alt="" coords="393,2173,590,2216"/>
+<area shape="poly" id="edge199_Node000021_Node000015" title=" " alt="" coords="264,2496,318,2402,391,2294,429,2251,468,2214,465,2219,433,2254,395,2298,322,2405,269,2498"/>
+<area shape="rect" id="Node000018" href="$class_direct_output_1_1_cab_1_1_out_1_1_d_m_x_1_1_d_m_x_output.html" title="IOutput implementation for DMX. &#160;Inherits from Output and adds the DmxChannel property." alt="" coords="986,2328,1172,2371"/>
+<area shape="poly" id="edge72_Node000019_Node000018" title=" " alt="" coords="604,2324,988,2343,983,2346,605,2329"/>
+<area shape="rect" id="Node000020" href="$class_direct_output_1_1_cab_1_1_out_1_1_l_w_1_1_led_wiz_output.html" title="Output class for LedWiz output controllers." alt="" coords="992,2261,1166,2304"/>
+<area shape="poly" id="edge73_Node000019_Node000020" title=" " alt="" coords="604,2311,994,2287,990,2290,606,2316"/>
+<area shape="rect" id="Node000016" href="$class_direct_output_1_1_cab_1_1_out_1_1_output.html" title="Basic IOutput implementation." alt="" coords="669,2240,860,2267"/>
+<area shape="poly" id="edge74_Node000019_Node000016" title=" " alt="" coords="562,2301,710,2266,706,2269,564,2306"/>
+<area shape="poly" id="edge76_Node000016_Node000018" title=" " alt="" coords="814,2270,939,2313,988,2328,983,2330,938,2319,815,2275"/>
+<area shape="poly" id="edge77_Node000016_Node000020" title=" " alt="" coords="875,2261,994,2274,990,2276,876,2266"/>
+<area shape="rect" id="Node000017" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_led_strip_output.html" title="A simple wrapper for the OutputNumbered class. This might be replaced with some more sophisticated so..." alt="" coords="971,2195,1188,2237"/>
+<area shape="poly" id="edge75_Node000016_Node000017" title=" " alt="" coords="875,2238,973,2228,968,2230,877,2243"/>
+<area shape="poly" id="edge95_Node000022_Node000040" title=" " alt="" coords="589,2561,593,2564,602,2580,609,2602,616,2653,613,2781,611,2846,613,2906,622,2955,629,2973,640,2987,664,3002,699,3013,742,3020,791,3024,896,3025,994,3023,989,3024,896,3030,791,3029,741,3025,698,3018,662,3007,637,2991,625,2976,616,2956,608,2906,606,2846,608,2781,611,2654,604,2603,597,2583,588,2567,589,2567"/>
+<area shape="rect" id="Node000023" href="$class_direct_output_1_1_cab_1_1_out_1_1_f_t_d_i_chip_1_1_f_t245_r_bitbang_controller.html" title="This is a generic output controller class which are based on the FT245R chip (http://www...." alt="" coords="973,2795,1186,2837"/>
+<area shape="poly" id="edge79_Node000022_Node000023" title=" " alt="" coords="588,2561,592,2564,611,2592,618,2621,617,2650,614,2678,610,2705,611,2731,620,2756,640,2781,678,2807,720,2826,765,2838,811,2845,858,2847,903,2846,988,2837,983,2839,904,2851,858,2853,811,2850,764,2844,718,2831,675,2812,637,2785,615,2759,606,2732,605,2705,608,2677,612,2649,612,2622,606,2594,588,2567,588,2566"/>
+<area shape="rect" id="Node000027" href="$interface_direct_output_1_1_cab_1_1_out_1_1_i_supports_set_values.html" title="This interface defines additional methods for output controllers which allow for direct modification ..." alt="" coords="660,2864,869,2907"/>
+<area shape="poly" id="edge80_Node000022_Node000027" title=" " alt="" coords="589,2561,592,2564,615,2600,623,2636,622,2671,617,2706,611,2740,610,2775,618,2809,640,2844,663,2864,658,2863,636,2847,613,2811,605,2775,606,2740,611,2705,617,2671,618,2637,610,2602,588,2567,589,2566"/>
+<area shape="rect" id="Node000028" href="$class_direct_output_1_1_cab_1_1_out_1_1_output_controller_complete_base.html" title="This abstract class implement the full base logic for a output controller with a separate thread for ..." alt="" coords="984,2928,1175,2971"/>
+<area shape="poly" id="edge107_Node000022_Node000028" title=" " alt="" coords="589,2561,592,2564,609,2587,619,2610,625,2634,627,2657,622,2703,611,2748,601,2792,599,2835,602,2856,610,2876,622,2897,640,2917,678,2945,721,2965,768,2977,816,2983,864,2985,911,2982,998,2971,992,2972,911,2987,864,2990,815,2989,766,2982,719,2970,676,2950,637,2921,618,2900,605,2879,597,2857,594,2835,596,2791,606,2747,617,2702,621,2657,620,2635,614,2612,604,2590,588,2567,589,2566"/>
+<area shape="rect" id="Node000044" href="$class_direct_output_1_1_cab_1_1_out_1_1_null_output_controller_1_1_null_output_controller.html" title="This is a dummy output controller not doing anthing with the data it receives. &#160;It is mainly thought ..." alt="" coords="960,2395,1198,2437"/>
+<area shape="poly" id="edge96_Node000022_Node000044" title=" " alt="" coords="572,2503,638,2485,806,2452,962,2430,957,2432,806,2457,639,2491,574,2508"/>
+<area shape="rect" id="Node000024" href="$class_direct_output_1_1_cab_1_1_out_1_1_output_controller_base.html" title="Abstract OutputController base class to be used for IOutputController implementations...." alt="" coords="669,2595,860,2637"/>
+<area shape="poly" id="edge97_Node000022_Node000024" title=" " alt="" coords="578,2556,695,2593,690,2595,578,2561"/>
+<area shape="rect" id="Node000045" href="$class_direct_output_1_1_cab_1_1_out_1_1_pac_1_1_pac_drive.html" title="The PacDrive is a simple output controller with 16 digital/on off outputs." alt="" coords="990,2461,1169,2504"/>
+<area shape="poly" id="edge108_Node000022_Node000045" title=" " alt="" coords="604,2518,638,2515,991,2488,987,2491,639,2520,606,2523"/>
+<area shape="rect" id="Node000046" href="$class_direct_output_1_1_cab_1_1_out_1_1_pac_1_1_pac_led64.html" title="The PacLed64 is a output controller with 64 outputs all supporting 256 pwm levels with a PWM frequenc..." alt="" coords="990,2595,1169,2637"/>
+<area shape="poly" id="edge109_Node000022_Node000046" title=" " alt="" coords="604,2542,891,2580,992,2599,986,2600,890,2585,605,2547"/>
+<area shape="rect" id="Node000047" href="$class_direct_output_1_1_cab_1_1_out_1_1_pac_1_1_pac_u_i_o.html" title="The Ultimate I/O is a output controller with 96 outputs all supporting 256 pwm levels with a PWM freq..." alt="" coords="990,2661,1169,2704"/>
+<area shape="poly" id="edge110_Node000022_Node000047" title=" " alt="" coords="586,2559,592,2563,609,2586,616,2608,622,2629,640,2647,681,2669,725,2685,771,2695,818,2701,909,2703,992,2698,987,2700,909,2708,818,2707,770,2700,724,2690,679,2674,637,2651,618,2632,611,2610,604,2588,588,2567,586,2564"/>
+<area shape="rect" id="Node000048" href="$class_direct_output_1_1_cab_1_1_out_1_1_pac_1_1_philips_hue_controller.html" title="The Philips Hue family consists of Zigbee controlled lights and sensors using a bridge (the Philips H..." alt="" coords="990,2728,1169,2771"/>
+<area shape="poly" id="edge111_Node000022_Node000048" title=" " alt="" coords="588,2560,592,2564,606,2583,613,2602,615,2641,618,2677,625,2694,640,2710,679,2735,722,2754,768,2766,815,2773,907,2774,992,2767,987,2769,908,2779,815,2778,767,2771,721,2759,677,2740,637,2714,621,2697,612,2679,610,2641,608,2603,602,2585,588,2567,588,2566"/>
+<area shape="rect" id="Node000049" href="$class_direct_output_1_1_cab_1_1_out_1_1_s_s_f_impact_controller_1_1_s_s_f_impact_controller.html" title="The SSFImpactor supports for using common audio bass shakers to emulate/simulate contractors/solenoid..." alt="" coords="970,2528,1188,2571"/>
+<area shape="poly" id="edge112_Node000022_Node000049" title=" " alt="" coords="604,2530,891,2536,972,2542,967,2543,891,2541,606,2535"/>
+<area shape="rect" id="Node000025" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_direct_strip_controller.html" title="This output controller class is used to control the direct strip controller by Swisslizard." alt="" coords="971,2861,1188,2904"/>
+<area shape="poly" id="edge81_Node000027_Node000025" title=" " alt="" coords="884,2882,973,2883,968,2884,884,2887"/>
+<area shape="poly" id="edge83_Node000027_Node000028" title=" " alt="" coords="884,2907,986,2930,981,2930,884,2912"/>
+<area shape="rect" id="Node000026" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_w_s2811_strip_controller.html" title="The WS2811StripController class is just a simple wrapper around the DirectStripController class...." alt="" coords="1284,2728,1501,2771"/>
+<area shape="poly" id="edge82_Node000025_Node000026" title=" " alt="" coords="1201,2857,1218,2847,1234,2832,1242,2815,1250,2797,1266,2781,1286,2772,1291,2770,1270,2785,1254,2801,1247,2817,1238,2835,1222,2851,1203,2862"/>
+<area shape="rect" id="Node000029" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_pinscape_pico_m_x.html" title="PinscapePicoMX acts as an LED Strip controller for Pinscape Pico devices. It automatically builds the..." alt="" coords="1284,2928,1501,2971"/>
+<area shape="poly" id="edge84_Node000028_Node000029" title=" " alt="" coords="1190,2947,1286,2949,1280,2950,1191,2952"/>
+<area shape="rect" id="Node000030" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_teensy_strip_controller.html" title="The TeensyStripController is used to control up to 8 WS2811/WS2812 based ledstrips with up to 1100 le..." alt="" coords="1284,2995,1501,3037"/>
+<area shape="poly" id="edge85_Node000028_Node000030" title=" " alt="" coords="1190,2970,1291,2994,1286,2994,1190,2976"/>
+<area shape="rect" id="Node000032" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_u_m_x_controller.html" title="The UMXController will do the bridge between DirectOutput and any UMXDevice. It&#39;ll automatically buil..." alt="" coords="1284,3061,1501,3104"/>
+<area shape="poly" id="edge87_Node000028_Node000032" title=" " alt="" coords="1190,2965,1222,2981,1238,2997,1247,3015,1254,3031,1270,3047,1291,3061,1286,3060,1266,3051,1250,3035,1242,3017,1234,3000,1218,2985,1189,2970"/>
+<area shape="rect" id="Node000033" href="$class_direct_output_1_1_cab_1_1_out_1_1_com_port_1_1_pin_control.html" title="PinControl is a Arduniobased output controller by http://www.vpforums.org/index.php?..." alt="" coords="1302,3128,1482,3171"/>
+<area shape="poly" id="edge88_Node000028_Node000033" title=" " alt="" coords="1190,2961,1222,2981,1236,2997,1243,3015,1247,3049,1250,3082,1257,3098,1270,3114,1304,3137,1299,3136,1266,3118,1252,3101,1245,3084,1242,3049,1238,3016,1231,3000,1218,2985,1189,2966"/>
+<area shape="rect" id="Node000034" href="$class_direct_output_1_1_cab_1_1_out_1_1_d_m_x_1_1_art_net.html" title="Artnet is a industry standard protocol used to control DMX lighting effects over ethernet...." alt="" coords="1299,2795,1485,2837"/>
+<area shape="poly" id="edge89_Node000028_Node000034" title=" " alt="" coords="1189,2929,1218,2914,1234,2898,1242,2882,1250,2864,1266,2847,1296,2834,1301,2833,1270,2851,1254,2867,1247,2884,1238,2901,1222,2918,1191,2934"/>
+<area shape="rect" id="Node000035" href="$class_direct_output_1_1_cab_1_1_out_1_1_output_controller_flex_complete_base.html" title=" " alt="" coords="1296,2861,1488,2904"/>
+<area shape="poly" id="edge90_Node000028_Node000035" title=" " alt="" coords="1189,2923,1294,2904,1299,2902,1191,2928"/>
+<area shape="rect" id="Node000031" href="$class_direct_output_1_1_cab_1_1_out_1_1_adressable_led_strip_1_1_wemos_d1_m_p_strip_controller.html" title="The WemosD1MPStripController is a Teensy equivalent board called Wemos D1 Mini Pro (also known as ESP..." alt="" coords="1575,2995,1812,3037"/>
+<area shape="poly" id="edge86_Node000030_Node000031" title=" " alt="" coords="1516,3013,1577,3016,1572,3016,1517,3019"/>
+<area shape="rect" id="Node000036" href="$class_direct_output_1_1_cab_1_1_out_1_1_dudes_cab_1_1_dudes_cab.html" title="The Dude&#39;s Cab Controller is a all&#45;in&#45;one virtual pinball controller." alt="" coords="1598,2728,1789,2771"/>
+<area shape="poly" id="edge91_Node000035_Node000036" title=" " alt="" coords="1501,2855,1515,2847,1530,2832,1538,2815,1546,2797,1563,2781,1596,2767,1601,2765,1566,2785,1551,2800,1543,2817,1534,2835,1518,2851,1503,2860"/>
+<area shape="rect" id="Node000037" href="$class_direct_output_1_1_cab_1_1_out_1_1_p_s_1_1_pinscape.html" title="The Pinscape Controller is an open&#45;source software/hardware project based on the inexpensive and powe..." alt="" coords="1606,2795,1781,2837"/>
+<area shape="poly" id="edge92_Node000035_Node000037" title=" " alt="" coords="1503,2856,1604,2836,1609,2835,1504,2861"/>
+<area shape="rect" id="Node000038" href="$class_direct_output_1_1_cab_1_1_out_1_1_p_s_pico_1_1_pinscape_pico.html" title="The Pinscape Pico controller is an open&#45;source software/hardware project based on the Raspberry Pi Pi..." alt="" coords="1593,2861,1794,2904"/>
+<area shape="poly" id="edge93_Node000035_Node000038" title=" " alt="" coords="1503,2880,1596,2882,1590,2883,1504,2885"/>
+<area shape="rect" id="Node000039" href="$class_direct_output_1_1_cab_1_1_out_1_1_pin_one_1_1_pin_one.html" title="The PinOne Controller is a free for non commercial use software/hardware project based on the inexpen..." alt="" coords="1608,2928,1779,2971"/>
+<area shape="poly" id="edge94_Node000035_Node000039" title=" " alt="" coords="1503,2904,1610,2930,1605,2930,1503,2910"/>
+<area shape="poly" id="edge100_Node000024_Node000040" title=" " alt="" coords="787,2648,838,2739,893,2851,905,2890,909,2923,918,2952,926,2966,940,2981,965,2997,994,3009,989,3009,962,3001,937,2985,922,2969,913,2954,904,2924,900,2891,888,2853,833,2742,785,2653"/>
+<area shape="poly" id="edge99_Node000024_Node000023" title=" " alt="" coords="874,2640,893,2654,906,2670,913,2687,917,2720,921,2751,928,2766,940,2781,975,2803,969,2802,937,2785,923,2769,916,2753,911,2720,908,2688,901,2673,889,2658,873,2646"/>
+<area shape="poly" id="edge98_Node000024_Node000025" title=" " alt="" coords="874,2639,893,2654,910,2679,917,2704,919,2729,916,2754,914,2778,916,2801,923,2825,940,2847,973,2870,967,2870,937,2851,919,2827,911,2802,909,2778,911,2753,913,2729,912,2705,905,2681,889,2658,874,2645"/>
+<area shape="poly" id="edge101_Node000024_Node000044" title=" " alt="" coords="789,2580,852,2512,892,2477,937,2447,966,2436,962,2439,940,2452,896,2481,855,2516,793,2584"/>
+<area shape="poly" id="edge102_Node000024_Node000045" title=" " alt="" coords="808,2584,868,2547,938,2514,991,2499,987,2501,940,2518,871,2552,811,2588"/>
+<area shape="poly" id="edge103_Node000024_Node000046" title=" " alt="" coords="875,2613,992,2615,987,2617,877,2619"/>
+<area shape="poly" id="edge104_Node000024_Node000047" title=" " alt="" coords="875,2637,992,2663,987,2664,876,2642"/>
+<area shape="poly" id="edge105_Node000024_Node000048" title=" " alt="" coords="870,2641,892,2654,908,2669,917,2685,925,2700,940,2714,964,2726,992,2737,987,2738,962,2731,937,2718,921,2703,912,2688,904,2673,889,2658,870,2647"/>
+<area shape="poly" id="edge106_Node000024_Node000049" title=" " alt="" coords="874,2590,978,2570,973,2572,876,2595"/>
+<area shape="rect" id="Node000057" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_led_strip.html" title="Represents a adressable led strip." alt="" coords="1282,757,1502,800"/>
+<area shape="poly" id="edge120_Node000056_Node000057" title=" " alt="" coords="496,1040,511,986,538,919,557,884,579,852,606,822,637,798,687,776,756,762,839,754,931,751,1119,755,1284,767,1280,770,1119,760,931,756,840,759,757,768,689,781,640,802,610,826,584,855,562,887,543,921,516,988,501,1042"/>
+<area shape="rect" id="Node000058" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_matrix_toy-1-g.html" title="Interface for toys having a matrix of elements (e.g. ledstrips)." alt="" coords="980,792,1179,835"/>
+<area shape="poly" id="edge121_Node000056_Node000058" title=" " alt="" coords="499,1041,517,995,546,940,585,886,610,863,637,843,678,823,721,808,767,798,812,791,901,788,982,795,977,798,901,794,813,797,768,803,723,813,680,828,640,848,613,867,589,890,550,943,522,998,504,1042"/>
+<area shape="rect" id="Node000059" href="$class_direct_output_1_1_cab_1_1_toys_1_1_virtual_1_1_toy_group_base-1-g.html" title="This toys allows the grouping of several toys into a matrix, which can be controlled by matrix effect..." alt="" coords="1270,824,1514,867"/>
+<area shape="poly" id="edge150_Node000056_Node000059" title=" " alt="" coords="503,1041,524,1004,553,961,591,920,637,887,672,877,732,869,900,856,1272,845,1268,849,900,862,732,874,674,882,639,892,595,924,557,965,528,1007,508,1043"/>
+<area shape="rect" id="Node000074" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_r_g_b_output_toy.html" title="Common interface for RGB toys supporting several layers of color with alpha value." alt="" coords="638,1253,891,1280"/>
+<area shape="poly" id="edge126_Node000056_Node000074" title=" " alt="" coords="507,1094,531,1129,561,1168,597,1207,640,1239,666,1252,661,1254,637,1244,594,1211,557,1172,527,1132,508,1099"/>
+<area shape="rect" id="Node000068" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_single_output_toy.html" title=" " alt="" coords="665,1019,864,1061"/>
+<area shape="poly" id="edge129_Node000056_Node000068" title=" " alt="" coords="597,1056,666,1049,662,1052,601,1060"/>
+<area shape="rect" id="Node000075" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_toy_updatable.html" title="Interface for toys which need a update method which is used to update their outputs." alt="" coords="672,901,857,944"/>
+<area shape="poly" id="edge135_Node000056_Node000075" title=" " alt="" coords="515,1044,569,998,602,974,637,954,674,940,670,944,640,958,605,978,572,1002,520,1047"/>
+<area shape="rect" id="Node000077" href="$class_direct_output_1_1_cab_1_1_toys_1_1_l_w_equivalent_1_1_led_wiz_equivalent.html" title="The LEDWizEquivalent toy is only used by the framework when ini files are used for the configuration ..." alt="" coords="958,1061,1201,1104"/>
+<area shape="poly" id="edge141_Node000056_Node000077" title=" " alt="" coords="598,1070,638,1071,959,1079,955,1082,638,1076,601,1075"/>
+<area shape="rect" id="Node000070" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_layer_1_1_i_layer_toy-1-g.html" title=" " alt="" coords="659,1187,870,1229"/>
+<area shape="poly" id="edge142_Node000056_Node000070" title=" " alt="" coords="519,1091,574,1133,640,1172,669,1185,664,1187,637,1177,571,1137,520,1096"/>
+<area shape="rect" id="Node000076" href="$class_direct_output_1_1_cab_1_1_toys_1_1_toy_base.html" title="Base class for IToy implementations." alt="" coords="659,1136,870,1163"/>
+<area shape="poly" id="edge147_Node000056_Node000076" title=" " alt="" coords="546,1086,639,1115,708,1134,703,1137,638,1120,548,1091"/>
+<area shape="poly" id="edge122_Node000058_Node000057" title=" " alt="" coords="1193,798,1284,789,1280,792,1196,803"/>
+<area shape="poly" id="edge123_Node000058_Node000059" title=" " alt="" coords="1193,823,1272,832,1268,834,1196,827"/>
+<area shape="rect" id="Node000060" href="$class_direct_output_1_1_cab_1_1_toys_1_1_virtual_1_1_analog_alpha_toy_group.html" title="This toys allows the grouping of several AnalogAlpha toys (e.g. AnalogAlphaToy or DirectOutput...." alt="" coords="1593,731,1794,773"/>
+<area shape="poly" id="edge124_Node000059_Node000060" title=" " alt="" coords="1497,817,1515,810,1539,796,1563,783,1599,772,1595,776,1565,788,1542,801,1517,814,1500,821"/>
+<area shape="rect" id="Node000061" href="$class_direct_output_1_1_cab_1_1_toys_1_1_virtual_1_1_r_g_b_a_toy_group.html" title="This toys allows the grouping of several RGBA toys (e.g. RGBAToy or DirectOutput.Cab...." alt="" coords="1593,797,1794,840"/>
+<area shape="poly" id="edge125_Node000059_Node000061" title=" " alt="" coords="1528,831,1595,826,1591,829,1530,836"/>
+<area shape="rect" id="Node000072" href="$class_direct_output_1_1_cab_1_1_toys_1_1_layer_1_1_r_g_b_a_toy.html" title="Thie RGBAToy controls RGB leds and other gadgets displaying RGB colors. &#160;&#160;The RGBAToy has multilayer ..." alt="" coords="1294,1060,1490,1103"/>
+<area shape="poly" id="edge127_Node000074_Node000072" title=" " alt="" coords="905,1277,980,1276,1060,1270,1141,1256,1219,1231,1278,1180,1369,1101,1365,1105,1282,1184,1221,1236,1143,1261,1061,1276,980,1282,907,1281"/>
+<area shape="rect" id="Node000073" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_r_g_b_led.html" title="Toy controlling a RGB led. &#160;This is just a simple wrapper around the RGBAToy. ." alt="" coords="1584,981,1803,1024"/>
+<area shape="poly" id="edge128_Node000072_Node000073" title=" " alt="" coords="1489,1053,1564,1033,1610,1023,1606,1026,1565,1039,1492,1058"/>
+<area shape="rect" id="Node000063" href="$class_direct_output_1_1_cab_1_1_toys_1_1_layer_1_1_analog_alpha_toy.html" title="This toy handles analog values (0&#45;255) in a layer structure including alpha value (0=completely trans..." alt="" coords="1294,915,1490,957"/>
+<area shape="poly" id="edge130_Node000068_Node000063" title=" " alt="" coords="878,1020,1220,964,1296,952,1292,955,1220,969,881,1024"/>
+<area shape="rect" id="Node000064" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_lamp.html" title="Lamp toy. &#160;Just a simple wrapper for the AnalogAlphaToy." alt="" coords="1568,864,1819,891"/>
+<area shape="poly" id="edge131_Node000063_Node000064" title=" " alt="" coords="1504,912,1623,890,1619,893,1507,916"/>
+<area shape="rect" id="Node000065" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_motor.html" title="Motor toy supporting max. and min. power, max. runtime and kickstart settings. &#160;The settings of this ..." alt="" coords="1584,915,1803,957"/>
+<area shape="poly" id="edge132_Node000063_Node000065" title=" " alt="" coords="1504,934,1586,935,1581,937,1507,938"/>
+<area shape="rect" id="Node000066" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_gear_motor.html" title="GearMotor toy supporting max. and min. power, max. runtime and kickstart settings...." alt="" coords="1871,881,2090,924"/>
+<area shape="poly" id="edge133_Node000065_Node000066" title=" " alt="" coords="1817,919,1873,914,1868,917,1820,924"/>
+<area shape="rect" id="Node000067" href="$class_direct_output_1_1_cab_1_1_toys_1_1_hardware_1_1_shaker.html" title="Shaker toy with settings for minimum and maximum power, fading curves, max runtime and kickstart." alt="" coords="1871,948,2090,991"/>
+<area shape="poly" id="edge134_Node000065_Node000067" title=" " alt="" coords="1818,948,1873,956,1868,958,1820,953"/>
+<area shape="rect" id="Node000062" href="$class_direct_output_1_1_cab_1_1_toys_1_1_toy_base_updatable.html" title="Base class for toys which need update calls to update the state of their assigned outputs...." alt="" coords="989,912,1170,955"/>
+<area shape="poly" id="edge136_Node000075_Node000062" title=" " alt="" coords="870,924,991,929,987,932,873,929"/>
+<area shape="poly" id="edge137_Node000062_Node000057" title=" " alt="" coords="1128,902,1218,844,1242,826,1267,810,1298,799,1294,802,1269,814,1245,830,1222,849,1132,906"/>
+<area shape="poly" id="edge140_Node000062_Node000059" title=" " alt="" coords="1171,905,1316,865,1312,869,1174,909"/>
+<area shape="poly" id="edge139_Node000062_Node000072" title=" " alt="" coords="1140,959,1347,1058,1343,1060,1141,964"/>
+<area shape="poly" id="edge138_Node000062_Node000063" title=" " alt="" coords="1184,932,1296,934,1292,937,1187,937"/>
+<area shape="rect" id="Node000069" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_analog_alpha_toy.html" title="Common interface for toys supporting analog alpha layers." alt="" coords="978,1128,1181,1171"/>
+<area shape="poly" id="edge143_Node000070_Node000069" title=" " alt="" coords="883,1183,979,1167,975,1170,887,1188"/>
+<area shape="rect" id="Node000071" href="$interface_direct_output_1_1_cab_1_1_toys_1_1_i_r_g_b_a_toy.html" title="Common interface for RGB toys supporting several layers of color with alpha value." alt="" coords="969,1195,1190,1221"/>
+<area shape="poly" id="edge145_Node000070_Node000071" title=" " alt="" coords="884,1206,971,1207,966,1209,887,1210"/>
+<area shape="poly" id="edge144_Node000069_Node000063" title=" " alt="" coords="1193,1127,1218,1114,1235,1099,1244,1083,1252,1066,1266,1046,1316,996,1366,956,1362,960,1319,1000,1270,1050,1257,1069,1249,1086,1239,1102,1222,1118,1197,1131"/>
+<area shape="poly" id="edge146_Node000071_Node000072" title=" " alt="" coords="1195,1188,1219,1180,1259,1163,1297,1142,1363,1101,1360,1105,1300,1146,1261,1168,1221,1185,1198,1192"/>
+<area shape="poly" id="edge149_Node000076_Node000062" title=" " alt="" coords="801,1126,889,1071,978,1008,1052,953,1049,957,981,1012,892,1076,805,1130"/>
+<area shape="poly" id="edge148_Node000076_Node000077" title=" " alt="" coords="844,1130,977,1103,973,1106,848,1134"/>
+<area shape="rect" id="Node000079" href="$class_direct_output_1_1_f_x_1_1_effect_base.html" title="Abstract base class for IEffect objects. &#160;This class inherits NamedItemBase and implements IEffect." alt="" coords="672,1931,857,1957"/>
+<area shape="poly" id="edge152_Node000078_Node000079" title=" " alt="" coords="585,1942,674,1943,670,1945,588,1946"/>
+<area shape="rect" id="Node000104" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_effect.html" title=" " alt="" coords="676,1513,853,1556"/>
+<area shape="poly" id="edge192_Node000078_Node000104" title=" " alt="" coords="508,1916,750,1554,748,1559,513,1919"/>
+<area shape="rect" id="Node000080" href="$class_direct_output_1_1_f_x_1_1_analog_toy_f_x_1_1_analog_toy_effect_base.html" title="Base class for effects controlling a single AnalogToy object." alt="" coords="989,1923,1170,1965"/>
+<area shape="poly" id="edge153_Node000079_Node000080" title=" " alt="" coords="871,1942,991,1943,986,1945,873,1946"/>
+<area shape="rect" id="Node000082" href="$class_direct_output_1_1_f_x_1_1_effect_effect_base.html" title="Base class for effects targeting another effect." alt="" coords="970,2011,1188,2037"/>
+<area shape="poly" id="edge155_Node000079_Node000082" title=" " alt="" coords="834,1959,1026,2009,1021,2011,836,1964"/>
+<area shape="rect" id="Node000093" href="$class_direct_output_1_1_f_x_1_1_list_f_x_1_1_list_effect.html" title="This effect triggers a list of other effect when it is triggered. ." alt="" coords="988,2061,1171,2104"/>
+<area shape="poly" id="edge166_Node000079_Node000093" title=" " alt="" coords="796,1964,861,2006,940,2047,990,2064,985,2066,938,2052,858,2011,796,1969"/>
+<area shape="rect" id="Node000094" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_effect_base-1-g.html" title="Base class for effects targeting a matrix of toys (e.g. addressable ledstrip)." alt="" coords="971,1505,1188,1564"/>
+<area shape="poly" id="edge167_Node000079_Node000094" title=" " alt="" coords="783,1917,1057,1562,1054,1567,787,1920"/>
+<area shape="rect" id="Node000118" href="$class_direct_output_1_1_f_x_1_1_null_f_x_1_1_null_effect.html" title="The NullEffect is a empty effect no doing anything." alt="" coords="986,1805,1173,1848"/>
+<area shape="poly" id="edge189_Node000079_Node000118" title=" " alt="" coords="802,1921,865,1888,938,1857,988,1844,983,1847,940,1863,867,1893,805,1925"/>
+<area shape="rect" id="Node000119" href="$class_direct_output_1_1_f_x_1_1_r_g_b_a_f_x_1_1_r_g_b_a_effect_base.html" title="Base class for effects using RGBA toys." alt="" coords="939,1872,1220,1899"/>
+<area shape="poly" id="edge190_Node000079_Node000119" title=" " alt="" coords="851,1925,938,1908,1002,1898,998,1901,939,1913,854,1929"/>
+<area shape="rect" id="Node000081" href="$class_direct_output_1_1_f_x_1_1_analog_toy_f_x_1_1_analog_toy_value_effect.html" title="This effect controlls sets the value and alpha channel of a analog alpha toy based on the trigger val..." alt="" coords="1302,1903,1483,1945"/>
+<area shape="poly" id="edge154_Node000080_Node000081" title=" " alt="" coords="1185,1935,1304,1929,1299,1931,1187,1940"/>
+<area shape="rect" id="Node000083" href="$class_direct_output_1_1_f_x_1_1_condition_f_x_1_1_table_element_condition_effect.html" title="This effect evaluates the condition specified in the Condition property." alt="" coords="1287,2169,1497,2212"/>
+<area shape="poly" id="edge156_Node000082_Node000083" title=" " alt="" coords="1203,2036,1222,2047,1234,2060,1242,2074,1247,2102,1252,2130,1258,2143,1270,2155,1289,2170,1284,2170,1266,2159,1254,2146,1247,2131,1242,2103,1237,2076,1230,2063,1218,2051,1203,2041"/>
+<area shape="rect" id="Node000084" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_blink_effect.html" title="Blink effect which triggers a TargetEffect at specified intervalls with active (org value of TableEle..." alt="" coords="1298,2236,1486,2279"/>
+<area shape="poly" id="edge157_Node000082_Node000084" title=" " alt="" coords="1202,2034,1222,2047,1239,2069,1247,2091,1249,2113,1248,2136,1247,2180,1254,2201,1270,2222,1301,2243,1295,2244,1266,2226,1250,2204,1242,2181,1242,2136,1244,2114,1242,2092,1234,2071,1218,2051,1203,2040"/>
+<area shape="rect" id="Node000085" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_delay_effect.html" title="The effect fires a assigned target effect after a specified delay. &#160;The original values supplied when..." alt="" coords="1298,2303,1486,2345"/>
+<area shape="poly" id="edge158_Node000082_Node000085" title=" " alt="" coords="1202,2034,1222,2047,1244,2077,1253,2108,1252,2139,1248,2169,1243,2200,1243,2230,1250,2259,1270,2289,1283,2300,1301,2311,1295,2311,1280,2305,1266,2292,1245,2262,1237,2230,1238,2199,1243,2168,1247,2138,1247,2109,1239,2080,1218,2051,1203,2039"/>
+<area shape="rect" id="Node000086" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_duration_effect.html" title="Duration effect which triggers a specified target effect for a specified duration...." alt="" coords="1298,2369,1486,2412"/>
+<area shape="poly" id="edge159_Node000082_Node000086" title=" " alt="" coords="1203,2033,1222,2047,1238,2066,1249,2086,1258,2125,1256,2163,1248,2202,1240,2241,1238,2279,1246,2318,1256,2337,1270,2356,1283,2367,1300,2378,1295,2378,1280,2371,1266,2359,1251,2339,1241,2319,1232,2280,1235,2240,1243,2201,1251,2163,1253,2125,1244,2088,1233,2070,1218,2051,1203,2039"/>
+<area shape="rect" id="Node000087" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_extend_duration_effect.html" title="The extend duration effect triggers another effect for a duration which is extebnded by the number of..." alt="" coords="1298,2436,1486,2479"/>
+<area shape="poly" id="edge160_Node000082_Node000087" title=" " alt="" coords="1203,2033,1222,2047,1241,2071,1253,2094,1260,2118,1263,2141,1260,2188,1249,2235,1237,2282,1233,2329,1235,2352,1242,2376,1253,2399,1270,2422,1283,2434,1300,2445,1295,2445,1280,2438,1266,2426,1248,2402,1237,2377,1230,2353,1228,2329,1232,2281,1243,2234,1254,2188,1258,2142,1255,2119,1248,2096,1236,2074,1218,2051,1203,2038"/>
+<area shape="rect" id="Node000088" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_fade_effect.html" title="This effect fades towards the value passed to the effect in the TableElementData of the trigger metho..." alt="" coords="1298,2503,1486,2545"/>
+<area shape="poly" id="edge161_Node000082_Node000088" title=" " alt="" coords="1203,2033,1222,2047,1244,2075,1258,2103,1266,2130,1269,2158,1263,2213,1249,2269,1235,2324,1228,2379,1230,2406,1237,2434,1250,2461,1270,2489,1283,2501,1300,2512,1295,2512,1280,2505,1266,2492,1246,2464,1232,2435,1225,2407,1223,2379,1229,2323,1244,2267,1258,2212,1264,2158,1261,2131,1253,2105,1239,2078,1218,2051,1203,2038"/>
+<area shape="rect" id="Node000089" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_max_duration_effect.html" title="Limits the max duration of the effect to the specified number of milliseconds." alt="" coords="1298,2569,1486,2612"/>
+<area shape="poly" id="edge162_Node000082_Node000089" title=" " alt="" coords="1203,2033,1222,2048,1235,2067,1244,2091,1252,2152,1252,2224,1248,2302,1244,2381,1243,2453,1251,2513,1259,2537,1270,2556,1283,2568,1300,2579,1295,2579,1280,2572,1266,2559,1254,2539,1246,2515,1238,2453,1238,2380,1243,2302,1247,2224,1247,2152,1238,2092,1230,2069,1218,2051,1203,2038"/>
+<area shape="rect" id="Node000090" href="$class_direct_output_1_1_f_x_1_1_timmed_f_x_1_1_min_duration_effect.html" title="This effect enforces a minimum duration on the effect calls. &#160;Calls which are setting a effect to act..." alt="" coords="1298,1969,1486,2012"/>
+<area shape="poly" id="edge163_Node000082_Node000090" title=" " alt="" coords="1203,2008,1300,2000,1295,2002,1205,2013"/>
+<area shape="rect" id="Node000091" href="$class_direct_output_1_1_f_x_1_1_value_f_x_1_1_value_invert_effect.html" title="Inverts the trigger value of the effect before the target effect is called (e.g. 0 becomes 255,..." alt="" coords="1306,2036,1479,2079"/>
+<area shape="poly" id="edge164_Node000082_Node000091" title=" " alt="" coords="1203,2035,1307,2047,1302,2049,1205,2040"/>
+<area shape="rect" id="Node000092" href="$class_direct_output_1_1_f_x_1_1_value_f_x_1_1_value_map_full_range_effect.html" title="This effects maps the trigger value to the full range of 0 &#45; 255. If the trigger value is 0,..." alt="" coords="1306,2103,1479,2145"/>
+<area shape="poly" id="edge165_Node000082_Node000092" title=" " alt="" coords="1203,2040,1221,2047,1236,2057,1246,2068,1255,2078,1269,2088,1308,2106,1302,2106,1267,2093,1252,2082,1242,2071,1233,2061,1219,2052,1204,2045"/>
+<area shape="rect" id="Node000095" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_bitmap_animation_effect_base-1-g.html" title=" " alt="" coords="1282,1205,1502,1264"/>
+<area shape="poly" id="edge168_Node000094_Node000095" title=" " alt="" coords="1112,1492,1218,1351,1239,1310,1248,1293,1266,1275,1289,1263,1286,1266,1270,1279,1253,1296,1243,1313,1222,1353,1116,1495"/>
+<area shape="rect" id="Node000100" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_bitmap_effect_base-1-g.html" title="Outputs a defined part of a bitmap on a area of a matrix." alt="" coords="1304,1289,1481,1348"/>
+<area shape="poly" id="edge172_Node000094_Node000100" title=" " alt="" coords="1113,1492,1180,1424,1222,1388,1267,1358,1305,1341,1301,1345,1269,1362,1225,1393,1184,1428,1117,1495"/>
+<area shape="rect" id="Node000105" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_flicker_effect_base-1-g.html" title="Does create random flickering with a defineable density, durations and value within the spefied area ..." alt="" coords="1304,1505,1481,1564"/>
+<area shape="poly" id="edge176_Node000094_Node000105" title=" " alt="" coords="1202,1532,1305,1533,1301,1536,1205,1537"/>
+<area shape="rect" id="Node000108" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_plasma_effect_base-1-g.html" title=" " alt="" coords="1304,1588,1481,1647"/>
+<area shape="poly" id="edge179_Node000094_Node000108" title=" " alt="" coords="1202,1565,1305,1593,1300,1595,1204,1570"/>
+<area shape="rect" id="Node000110" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_shift_effect_base-1-g.html" title="Base class for effects shift values through a matrix of elements." alt="" coords="1304,1671,1481,1729"/>
+<area shape="poly" id="edge181_Node000094_Node000110" title=" " alt="" coords="1131,1571,1196,1615,1269,1656,1306,1673,1301,1674,1267,1661,1194,1619,1132,1576"/>
+<area shape="rect" id="Node000113" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_matrix_value_effect_base-1-g.html" title="Base class for effects setting all elements a specified area of a matrix toy to the same specific val..." alt="" coords="1304,1753,1481,1812"/>
+<area shape="poly" id="edge184_Node000094_Node000113" title=" " alt="" coords="1109,1574,1177,1658,1221,1702,1269,1739,1306,1759,1300,1760,1267,1744,1218,1706,1173,1662,1109,1579"/>
+<area shape="rect" id="Node000116" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_scale_shape_effect.html" title="Displays a shape on a RGBA matrix (typically a ledstrip array). The color of the displayed shape is c..." alt="" coords="1277,1372,1507,1415"/>
+<area shape="poly" id="edge187_Node000094_Node000116" title=" " alt="" coords="1136,1495,1198,1458,1267,1424,1302,1414,1297,1417,1269,1429,1200,1463,1139,1499"/>
+<area shape="rect" id="Node000117" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_shape_effect.html" title="Displays a shape on a RGBA matrix (typically a ledstrip matrix). The color of the displayed shape is ..." alt="" coords="1304,1439,1481,1481"/>
+<area shape="poly" id="edge188_Node000094_Node000117" title=" " alt="" coords="1202,1503,1305,1480,1301,1483,1204,1507"/>
+<area shape="rect" id="Node000096" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_bitmap_animation_effect.html" title="Displays parts of a bitmap as a animation on a matrix of AnalogAlpha elements. Check the docu on the ..." alt="" coords="1579,1131,1808,1189"/>
+<area shape="poly" id="edge169_Node000095_Node000096" title=" " alt="" coords="1516,1201,1581,1187,1576,1190,1519,1206"/>
+<area shape="rect" id="Node000097" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_bitmap_animation_effect.html" title="The RGBAMatrixBitmapAnimationEffect displays a anmation which is based on a image file on the definea..." alt="" coords="1579,1213,1808,1256"/>
+<area shape="poly" id="edge170_Node000095_Node000097" title=" " alt="" coords="1517,1232,1581,1233,1576,1236,1519,1237"/>
+<area shape="rect" id="Node000098" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_scale_bitmap_animation_effect.html" title="This displays a defined part of a bitmap as a animation in the given colors on a area of a RGBAtoy Ma..." alt="" coords="1564,1048,1823,1107"/>
+<area shape="poly" id="edge171_Node000095_Node000098" title=" " alt="" coords="1440,1194,1498,1154,1563,1116,1593,1106,1589,1109,1566,1121,1501,1158,1444,1198"/>
+<area shape="rect" id="Node000101" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_bitmap_effect.html" title="Displays a defined part of a bitmap on a area of a AnalogAlpha Matrix." alt="" coords="1591,1347,1796,1389"/>
+<area shape="poly" id="edge173_Node000100_Node000101" title=" " alt="" coords="1496,1333,1593,1350,1588,1352,1498,1338"/>
+<area shape="rect" id="Node000102" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_bitmap_effect.html" title="The RGBAMatrixBitmapEffect displays a defined part of a bitmap on a area of a RGBAtoy Matrix." alt="" coords="1605,1413,1782,1456"/>
+<area shape="poly" id="edge174_Node000100_Node000102" title=" " alt="" coords="1495,1347,1518,1358,1532,1369,1542,1379,1551,1389,1566,1399,1607,1417,1602,1418,1563,1404,1548,1393,1538,1383,1529,1372,1515,1362,1496,1352"/>
+<area shape="rect" id="Node000103" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_scale_bitmap_effect.html" title="The RGBAMatrixBitmapEffect displays a defined part of a bitmap in the given colors on a area of a RGB..." alt="" coords="1576,1280,1811,1323"/>
+<area shape="poly" id="edge175_Node000100_Node000103" title=" " alt="" coords="1496,1310,1578,1307,1574,1309,1498,1315"/>
+<area shape="rect" id="Node000106" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_flicker_effect.html" title="Does create random flickering with a defineable density, durations and value within the spefied area ..." alt="" coords="1592,1480,1795,1523"/>
+<area shape="poly" id="edge177_Node000105_Node000106" title=" " alt="" coords="1495,1521,1594,1511,1589,1514,1498,1526"/>
+<area shape="rect" id="Node000107" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_flicker_effect.html" title="Does create random flickering with a defineable density, durations and color within the spefied area ..." alt="" coords="1605,1547,1782,1589"/>
+<area shape="poly" id="edge178_Node000105_Node000107" title=" " alt="" coords="1495,1544,1607,1557,1602,1559,1497,1549"/>
+<area shape="rect" id="Node000109" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_plasma_effect.html" title="Displayes a classical plasma effect on a RGBA matrix/ledstrip array. For more details on the math of ..." alt="" coords="1605,1613,1782,1656"/>
+<area shape="poly" id="edge180_Node000108_Node000109" title=" " alt="" coords="1496,1621,1607,1629,1602,1631,1498,1626"/>
+<area shape="rect" id="Node000111" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_shift_effect.html" title="Same kind of effect like the RGBAMatrixShift effect, but for AnalogAlpha elements (just about everyth..." alt="" coords="1598,1680,1789,1723"/>
+<area shape="poly" id="edge182_Node000110_Node000111" title=" " alt="" coords="1496,1698,1600,1700,1595,1702,1498,1703"/>
+<area shape="rect" id="Node000112" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_shift_effect.html" title=" " alt="" coords="1605,1747,1782,1789"/>
+<area shape="poly" id="edge183_Node000110_Node000112" title=" " alt="" coords="1496,1721,1607,1747,1602,1749,1497,1726"/>
+<area shape="rect" id="Node000114" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_analog_alpha_matrix_value_effect.html" title="Sets the spefied area of matrix to the specified values depending on the trigger value." alt="" coords="1595,1813,1792,1856"/>
+<area shape="poly" id="edge185_Node000113_Node000114" title=" " alt="" coords="1496,1798,1597,1817,1592,1819,1497,1803"/>
+<area shape="rect" id="Node000115" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_r_g_b_a_matrix_color_effect.html" title="Sets the spefied area of matrix to the specified colors depending on the trigger value." alt="" coords="1605,1880,1782,1923"/>
+<area shape="poly" id="edge186_Node000113_Node000115" title=" " alt="" coords="1495,1811,1518,1822,1533,1833,1542,1845,1551,1855,1566,1866,1607,1884,1602,1885,1563,1870,1548,1859,1538,1848,1529,1837,1515,1826,1496,1816"/>
+<area shape="rect" id="Node000120" href="$class_direct_output_1_1_f_x_1_1_r_g_b_a_f_x_1_1_r_g_b_a_color_effect.html" title="The effects sets the color of a RGBAToy based on the trigger value." alt="" coords="1268,1836,1516,1879"/>
+<area shape="poly" id="edge191_Node000119_Node000120" title=" " alt="" coords="1234,1869,1270,1867,1265,1870,1237,1874"/>
+<area shape="poly" id="edge196_Node000104_Node000094" title=" " alt="" coords="868,1532,973,1533,968,1536,870,1537"/>
+<area shape="rect" id="Node000099" href="$interface_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_i_matrix_bitmap_effect.html" title=" " alt="" coords="991,1297,1168,1340"/>
+<area shape="poly" id="edge193_Node000104_Node000099" title=" " alt="" coords="808,1502,1048,1339,1045,1343,812,1506"/>
+<area shape="poly" id="edge194_Node000099_Node000095" title=" " alt="" coords="1175,1291,1284,1263,1280,1266,1178,1295"/>
+<area shape="poly" id="edge195_Node000099_Node000100" title=" " alt="" coords="1182,1316,1305,1317,1301,1320,1185,1321"/>
+<area shape="poly" id="edge200_Node000015_Node000016" title=" " alt="" coords="601,2217,639,2225,696,2238,691,2241,638,2231,603,2222"/>
+<area shape="poly" id="edge202_Node000015_Node000028" title=" " alt="" coords="534,2224,567,2256,593,2295,612,2346,619,2392,618,2434,614,2475,610,2515,610,2556,619,2600,641,2648,667,2688,695,2717,724,2739,755,2757,820,2792,856,2817,893,2850,907,2869,915,2885,924,2900,940,2914,986,2936,981,2936,937,2918,920,2903,910,2888,902,2871,889,2854,852,2821,818,2797,752,2761,721,2743,692,2721,663,2691,636,2651,614,2601,605,2556,604,2514,608,2474,613,2434,613,2392,606,2347,588,2297,563,2260,534,2229"/>
+<area shape="poly" id="edge201_Node000015_Node000024" title=" " alt="" coords="528,2224,562,2257,592,2294,647,2377,694,2463,757,2595,751,2594,689,2465,642,2380,588,2298,558,2261,529,2229"/>
+<area shape="poly" id="edge203_Node000015_Node000076" title=" " alt="" coords="510,2159,551,2074,572,2022,588,1969,593,1913,596,1818,598,1565,600,1433,607,1315,618,1224,626,1193,636,1173,660,1157,657,1161,640,1176,631,1195,623,1225,612,1315,606,1433,603,1565,601,1818,599,1913,593,1970,577,2024,556,2076,515,2161"/>
+<area shape="poly" id="edge204_Node000015_Node000079" title=" " alt="" coords="526,2161,750,1955,747,1960,530,2164"/>
+<area shape="rect" id="Node000125" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_bitmap_shapes_1_1_shape.html" title=" " alt="" coords="676,2107,853,2149"/>
+<area shape="poly" id="edge205_Node000015_Node000125" title=" " alt="" coords="595,2167,677,2148,673,2151,598,2171"/>
+<area shape="rect" id="Node000127" href="$class_direct_output_1_1_general_1_1_bitmap_handling_1_1_fast_image.html" title=" " alt="" coords="670,2173,859,2216"/>
+<area shape="poly" id="edge207_Node000015_Node000127" title=" " alt="" coords="605,2192,671,2193,667,2196,607,2197"/>
+<area shape="rect" id="Node000014" href="$class_direct_output_1_1_general_1_1_curve.html" title="Represents a curve which can be used to map values (e.g. adjust a brighnetss value of a led to the br..." alt="" coords="673,968,856,995"/>
+<area shape="poly" id="edge208_Node000015_Node000014" title=" " alt="" coords="510,2159,552,2074,572,2022,588,1969,594,1901,596,1786,595,1479,596,1319,602,1176,615,1067,624,1029,636,1005,653,991,675,983,671,987,655,996,640,1008,629,1031,620,1068,607,1177,602,1320,600,1479,601,1786,599,1901,593,1970,577,2024,557,2076,515,2161"/>
+<area shape="rect" id="Node000126" href="$class_direct_output_1_1_f_x_1_1_matrix_f_x_1_1_bitmap_shapes_1_1_shape_animated.html" title=" " alt="" coords="978,2128,1180,2171"/>
+<area shape="poly" id="edge206_Node000125_Node000126" title=" " alt="" coords="868,2133,980,2141,975,2144,870,2138"/>
+<area shape="rect" id="Node000129" title=" " alt="" coords="411,683,572,709"/>
+<area shape="rect" id="Node000128" href="$class_direct_output_1_1_general_1_1_file_pattern.html" title="A file pattern class used to lookup files matching a specified pattern." alt="" coords="680,675,849,717"/>
+<area shape="poly" id="edge209_Node000129_Node000128" title=" " alt="" coords="587,694,681,694,677,698,590,698"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="434,448,549,475"/>
+<area shape="poly" id="edge210_Node000005_Node000004" title=" " alt="" coords="524,481,578,513,639,543,672,555,668,558,637,548,576,517,526,486"/>
+<area shape="poly" id="edge211_Node000005_Node000006" title=" " alt="" coords="510,485,564,549,600,582,640,610,667,622,663,625,637,614,596,586,561,553,511,490"/>
+<area shape="poly" id="edge212_Node000005_Node000007" title=" " alt="" coords="562,452,588,434,610,403,618,371,617,339,612,307,607,275,606,242,614,208,636,176,652,163,672,154,669,158,655,167,640,179,619,211,611,242,612,274,617,306,622,339,623,372,614,405,592,438,566,455"/>
+<area shape="poly" id="edge213_Node000005_Node000008" title=" " alt="" coords="562,451,589,434,605,411,613,388,614,364,612,340,610,316,611,291,619,266,636,242,669,222,666,227,640,246,623,269,616,292,615,316,617,340,619,364,618,389,610,414,592,438,566,454"/>
+<area shape="poly" id="edge214_Node000005_Node000009" title=" " alt="" coords="562,450,589,434,601,419,608,405,612,373,616,341,623,324,637,309,669,290,666,295,640,313,628,327,621,342,617,374,613,406,606,422,592,438,566,453"/>
+<area shape="poly" id="edge215_Node000005_Node000010" title=" " alt="" coords="562,448,589,434,604,416,612,397,619,378,637,359,665,346,662,351,640,363,624,381,617,399,609,419,592,438,566,451"/>
+<area shape="poly" id="edge216_Node000005_Node000011" title=" " alt="" coords="562,443,589,434,613,421,637,410,681,399,677,403,639,414,615,426,591,438,566,446"/>
+<area shape="poly" id="edge217_Node000005_Node000012" title=" " alt="" coords="563,455,677,449,673,452,566,459"/>
+<area shape="poly" id="edge218_Node000005_Node000013" title=" " alt="" coords="563,472,675,493,670,497,566,477"/>
+<area shape="poly" id="edge219_Node000005_Node000014" title=" " alt="" coords="508,485,552,567,574,618,593,670,602,714,604,754,598,825,597,857,601,889,614,921,640,954,656,966,675,975,670,978,653,971,636,958,610,924,596,890,591,858,592,825,599,754,597,715,588,671,569,620,547,569,509,491"/>
+<area shape="poly" id="edge220_Node000005_Node000128" title=" " alt="" coords="505,486,528,527,557,573,595,621,640,660,682,681,677,683,637,665,591,624,553,577,523,529,505,491"/>
+<area shape="rect" id="Node000122" href="$class_direct_output_1_1_general_1_1_color_1_1_r_g_b_a_color.html" title="This class stores information on colors used for toys and effects (e.g. RGBLed)." alt="" coords="155,2844,338,2887"/>
+<area shape="poly" id="edge221_Node000122_Node000121" title=" " alt="" coords="353,2863,402,2864,397,2866,354,2868"/>
+<area shape="rect" id="Node000124" href="$class_direct_output_1_1_general_1_1_color_1_1_r_g_b_color.html" title="This class stores information on RGB colors used for toys and effects (e.g. RGBLed)." alt="" coords="155,2911,338,2953"/>
+<area shape="poly" id="edge222_Node000124_Node000123" title=" " alt="" coords="353,2929,402,2931,397,2933,354,2935"/>
+</map>
