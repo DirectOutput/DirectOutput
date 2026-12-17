@@ -2,38 +2,37 @@
 
 DirectOutput is an add-in for Visual Pinball and other programs that
 provides software control over external feedback devices in a virtual
-pinball cabinet.
+pinball cabinet.  It helps make virtual pinball feel real by firing
+LEDs, solenoids, shaker motors, fans, and more, in sync with the game
+action.
 
 ## Now with 32/64-bit support
 
-As of August 2024, this DOF release supports 32- and 64-bit installs,
-and supports installing both of them together, *in the same folder*,
-sharing a common set of configuration files.  I know people have been
-managing to get DOF working in 64-bit mode for a while now, but the
-new "official" support will hopefully make things a lot easier and
-a lot more seamless.  In particular, the 32-bit and 64-bit editions
-now both have fully automated .msi installers, and you can install
-them together in a single folder so that they share a common set
-of configuration files.
+Starting with the August 2024 release, DOF officially supports
+combined 32- and 64-bit installs, with both versions installed *in the same folder*,
+so that they can share a single set of configuration files.
+
+(In the bad old days, it was necessary to install the two versions
+in separate folders, requiring duplicates of all of your config files,
+and hand-editing some registry entries.  None of that is necessary any
+longer; any tutorials you see advising such steps are out of date.)
 
 ## Installation
 
-DOF releases now offer **two** Windows .msi installer files, one for
-32-bit, one for 64-bit.  You can take your pick of 32-bit only, 64-bit
-only, or both.  The 32-bit version is required if you use any 32-bit
-DOF-enabled applications, and the 64-bit version is required if you
-use any 64-bit DOF-enabled applications.  Most people still use a mix
-of 32-bit and 64-bit programs, so most people will want to install
-both DOF versions.
+DOF comes with **two** Windows installer programs, one for the 32-bit
+version, and one for the 64-bit version.  In most cases, you should
+install **both** versions, because each one will only work with
+applications of the same type.  This isn't a rule DOF made up; it's
+just the way Windows works.  Most people use a mix of 32-bit and
+64-bit applications, making it necessary to have both DOF versions
+installed.
 
-If you only want to install **one of** the 32-bit **or** 64-bit
-editions, just run the .msi installer for the one you want, and ignore
-the other one.
-
-To install both editions together, run **both** .msi installs, one at a
-time.  The order doesn't matter.  Assuming that you want to use a
-common set of configuration files for both editions, **install both
-editions in the same folder**.
+To install both editions together, run **both** install programs,
+one at a time.  The order doesn't matter.  You should install both
+in the same folder, because this will allow the two versions to
+share configuration files.  Apart from the need to run the two
+separate install steps, DOF will act like a single, unified
+program once both versions are set up.
 
 It's best to keep the two editions in sync by installing the **same
 release version** for both editions.  If you already have a previous
@@ -51,7 +50,7 @@ subfolders, so they know to look for the configuration files in the
 shared parent folder, ensuring that both editions use the same config
 files.  All of the registry keys and other references are also aware
 of the subfolder structure.  There's nothing you have to move around
-or fix up by hand - the two editions should just happily coexist now.
+or fix up by hand - the two editions will just happily coexist.
 
 If, for some reason, you'd actually prefer to keep the configuration
 files for the 32-bit and 64-bit versions separated, that's easy,
@@ -69,15 +68,26 @@ security rules for system folders, which can make DOF malfunction if
 installed there.  It's best to use a plain folder like C:\DirectOutput.
 
 In the distant past, a few people ran into mysterious problems that *seemed*
-to be related to using path names that contained spaces,
-and/or were on drives other than C:\ (or, more precisely, whichever
-drive Windows boots from).  Those problems were never explained, so
-I'm not sure the notion that they were path-related was ever true, but
-that was the best theory anyone could come up with at the time.  So,
-if DOF is acting weird or just not working, and you chose a custom
-install path instead of the basic C:\DirectOutput, you might try
-reinstalling in C:\DirectOutput, just to rule out the path name as the
-source of trouble.
+to be related to using path names that contained spaces, and/or were on
+drives other than C:\ (or whichever drive Windows boots from).  Those
+problems were never explained, so the notion that they were somehow
+related to forbidden path names was in all likelihood pure superstition,
+but superstitious ideas can be hard to shake.  So, if DOF is acting weird
+or just not working, and you chose a custom install path instead of the
+canonical C:\DirectOutput, you might try reinstalling in C:\DirectOutput,
+just to rule out the problem-path theory.
+
+### Nullsoft Installer transition
+
+Starting with the December 2026 release, DOF's installer is based
+on NSIS (Nullsoft Scriptable Install System), replacing the WiX
+install builder we used in the past.  NSIS is a well-regarded
+open-source system that produces fast and compact installer
+packages, and the DOF developers believe it will more reliable
+and easier to maintain than WiX was.  The setup procedure is
+still fully automatic and works just like in the past, except
+that the installer programs are now packaged as .EXE files
+instead of .MSI's.
 
 
 ## About DOF
