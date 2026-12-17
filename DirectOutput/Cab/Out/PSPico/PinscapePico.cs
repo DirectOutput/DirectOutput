@@ -10,6 +10,9 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using PerCederberg.Grammatica.Runtime.RE;
+using System.Security.Cryptography;
+using DirectOutput.Cab.Out.AdressableLedStrip;
+using DirectOutput.Cab.Toys.LWEquivalent;
 
 namespace DirectOutput.Cab.Out.PSPico
 {
@@ -127,13 +130,55 @@ namespace DirectOutput.Cab.Out.PSPico
 			base.Init(Cabinet);
 		}
 
+
+		// initialize the MX helper
+		public void InitMXDevice(Cabinet Cabinet, LedWizEquivalent lweMain)
+		{
+			// check for an MX controller designation
+			LedWizEquivalent lweMX = null;
+			if (Dev.mxUnitNum != 0)
+			{
+				// make sure there's not already an LedWizEquivalent for our MX unit number
+				var other = Cabinet.Toys.FirstOrDefault(t => t is LedWizEquivalent l && l.LedWizNumber == Dev.mxUnitNum);
+				if (other == null)
+				{
+					// create and enroll the LedWiz-equivalent unit for the MX controller presence
+					lweMX = new LedWizEquivalent();
+					lweMX.LedWizNumber = Dev.mxUnitNum;
+					lweMX.Name = $"{Name}-MX Equivalent";
+
+					// add it to the cabinet list
+					if (!Cabinet.Toys.Contains(lweMX.Name))
+					{
+						Cabinet.Toys.Add(lweMX);
+						Log.Write($"Added LedWiz Equivalent #{lweMX.LedWizNumber} with name {lweMX.Name} for "
+							+ $"Pinscape Pico #{Number} MX interface");
+					}
+				}
+				else
+				{
+					Log.Write($"Pinscape Pico ({Dev.unitName}): MX unit number {Dev.mxUnitNum} is already claimed by "
+						+ $"{other.Name}; Pinscape MX ports will not be available for this session");
+				}
+			}
+
+			// create and initialize the MX helper; keep it on success
+			var mx = new PinscapePicoMX(Number);
+			if (mx.UpdateCabinetFromConfig(Cabinet, Dev, lweMain, lweMX))
+			{
+				Cabinet.OutputControllers.Add(mx);
+				mxHelper = mx;
+			}
+		}
+		protected PinscapePicoMX mxHelper = null;
+
 		/// <summary>
 		/// Finishes the Pinscape Pico object.<br/>
 		/// Finish also terminates the worker thread for updates.
 		/// </summary>
 		public override void Finish()
 		{
-			Dev.AllOff();
+			Dev.AllOff(false);
 			base.Finish();
 		}
 		#endregion
@@ -433,7 +478,7 @@ namespace DirectOutput.Cab.Out.PSPico
 		{
 			// if we've generated any updates, send an All Off signal
 			if (InUseState == InUseStates.Running)
-				Dev.AllOff();
+				Dev.AllOff(false);
 		}
 
 		#endregion
@@ -474,21 +519,46 @@ namespace DirectOutput.Cab.Out.PSPico
 				this.inputReportByteLength = inputReportLength;
 				this.outputReportByteLength = outputReportLength;
 
+				// initialize
+				InitializeDevice();
+			}
+
+			// copy from another device, creating a separate file handle
+			public Device(Device src)
+			{
+				this.fp = IntPtr.Zero;  // null file handle -> open a new handle in InitializeDevice()
+				this.path = src.path;
+				this.name = src.name;
+				this.vendorID = src.vendorID;
+				this.productID = src.productID;
+				this.productVersion = src.productVersion;
+				this.protocolVersion = src.protocolVersion;
+				this.inputReportId = src.inputReportId;
+				this.outputReportId = src.outputReportId;
+				this.inputReportByteLength = src.inputReportByteLength;
+				this.outputReportByteLength = src.outputReportByteLength;
+
+				// initialize
+				InitializeDevice();
+			}
+
+			// common constructor initialization
+			private void InitializeDevice()
+			{ 
+				// open the file if we weren't given a pre-opened handle
+				if (fp == IntPtr.Zero)
+					this.fp = OpenFile();
+
 				// we don't yet know the device's unit number or output port count
 				unitNo = 0;
 				numOutputs = 0;
 				unitName = "NoName";
 
 				// request an identification report (command 0x01, QUERY DEVICE IDENTIFICATION)
-				DeviceRequest("QUERY DEVICE ID", 0x01);
 				bool identified = false;
-				for (int i = 0; i < 16; ++i)
-				{
-					// Read a report; skip it if it's not the identification report.
-					// Identification reports have byte 0x01 in the command byte (the
-					// second byte of the buffer, after the HID report ID prefix byte).
-					var buf = ReadUSB(100);
-					if (buf != null && buf[1] == 0x01)
+				{ 
+					byte[] buf = null;
+					if (DeviceQuery("QUERY DEVICE ID", 0x01, new byte[] { }, out buf, 100))
 					{
 						// Identification report:
 						//
@@ -500,6 +570,11 @@ namespace DirectOutput.Cab.Out.PSPico
 						//   [37..44]  = Pico hardware ID (opaque 8-byte binary string)
 						//   [45..46]  = Number of output ports, UINT16, little-endian
 						//   [47..48]  = Plunger type, UINT16, little-endian; possible values are defined in the interface spec
+						//   [49..50]  = LedWiz unit mask, UINT16 (for legacy LedWiz clients only, not used in DOF)
+						//   [51]      = Nudge accelerometer range, in Earth gravity ("g") units
+						//   [52..54]  = Firmware version, as major.minor.patch, one byte each
+						//   [55]      = DOF MX Controller unit number (30-39, in the WS2812 LED Strip
+						//               Controller range, or 0 if no MX ports are configured)
 						//
 						unitNo = buf[2];
 						unitName = Encoding.GetEncoding("ISO-8859-1").GetString(buf, 3, 32).TrimEnd('\0');
@@ -507,10 +582,15 @@ namespace DirectOutput.Cab.Out.PSPico
 						hardwareID = string.Join("", new ArraySegment<byte>(buf, 37, 8).Select(b => b.ToString("X2")));
 						numOutputs = ParseReportU16(buf, 45);
 						plungerType = ParseReportU16(buf, 47);
+						ledWizUnitMask = ParseReportU16(buf, 49);
+						nudgeRange = buf[51];
+						firmwareVersion = $"{buf[52]}.{buf[53]}.{buf[54]}";
+						firmwareVersionInt = (buf[52] << 24) | (buf[53] << 16) | (buf[54] << 8);
+						mxUnitNum = buf[55];
 
 						// report it in the log
-						Log.Write("Pinscape Pico discovery found unit #{0} ({1}), {2} output ports, Pico hardware ID {3}, protocol version {4}".Build(
-							unitNo, unitName, numOutputs, hardwareID, protocolVersion));
+						Log.Write($"Pinscape Pico discovery found unit #{unitNo} ({unitName}), {numOutputs} output ports, "
+							+ $"Pico hardware ID {hardwareID}, firmware {firmwareVersion}, protocol v{protocolVersion}");
 
 						// As long as we're setting up communications with the device, send it
 						// the current wall-clock time, which the firmware can use to implement
@@ -524,7 +604,7 @@ namespace DirectOutput.Cab.Out.PSPico
 						// SET WALL CLOCK TIME command (see Pinscape Pico source -> USBProtocol/FeedbackControllerProtocol.h)
 						// <0x14:BYTE> <Year:UINT16> <Month:BYTE> <Day:BYTE> <Hour:BYTE> <Minute:BYTE> <Second:BYTE>
 						var timeBuf = new byte[outputReportByteLength];
-						timeBuf[0] = outputReportID;
+						timeBuf[0] = outputReportId;
 						timeBuf[1] = 0x14;             // SET WALL CLOCK TIME command code
 						timeBuf[2] = (byte)(now.Year & 0xFF);
 						timeBuf[3] = (byte)((now.Year >> 8) & 0xFF);
@@ -538,7 +618,6 @@ namespace DirectOutput.Cab.Out.PSPico
 
 						// we found the response, so we can stop searching for it
 						identified = true;
-						break;
 					}
 				}
 
@@ -554,7 +633,7 @@ namespace DirectOutput.Cab.Out.PSPico
 
 			// Parse a UINT16 from a HID report.  All integers in Pinscape Pico feedback
 			// controller interface reports are encoded in little-endian format.
-			ushort ParseReportU16(byte[] buf, int index)
+			public ushort ParseReportU16(byte[] buf, int index)
 			{
 				return (ushort)((ushort)buf[index] | (((ushort)buf[index + 1]) << 8));
 			}
@@ -610,8 +689,11 @@ namespace DirectOutput.Cab.Out.PSPico
 						&& HIDImports.GetOverlappedResultEx(fp, ref ov, out actual, timeout_ms, true))
 						break;
 
-					// read or wait failed - log the error and return failure
-					Log.Error("Pinscape Pico: USB error reading from device: " + GetLastWin32ErrMsg());
+					// read or wait failed - if it's not a simple timeout, log the error
+					if (GetLastWin32ErrorCode() != ERROR_TIMEOUT)
+						Log.Error("Pinscape Pico: USB error reading from device: " + GetLastWin32ErrMsg());
+
+					// return failure (we don't distinguish timeouts from other errors in the result)
 					return null;
 				}
 
@@ -711,13 +793,21 @@ namespace DirectOutput.Cab.Out.PSPico
 			}
 
 			// internally useful Win32 error codes
+			const int ERROR_TIMEOUT = 258;
 			const int ERROR_IO_PENDING = 997;
 			const int ERROR_INVALID_HANDLE = 6;
 
-			public void AllOff()
+			public void AllOff(bool mx)
 			{
+				// ALL PORTS OFF flags:
+				//
+				//   0x01   0 = regular scalar ports; 1 = MX ports
+				//
+				byte flags = 0x00;
+				if (mx) flags |= 0x01;
+
 				// send the ALL PORTS OFF command (command code 0x20)
-				DeviceRequest("ALL PORTS OFF", 0x20);
+				DeviceRequest("ALL PORTS OFF", 0x20, new byte[] { flags });
 			}
 
 			// Send a request to the device
@@ -730,6 +820,60 @@ namespace DirectOutput.Cab.Out.PSPico
 				return WriteUSB(desc, buf, 100);
 			}
 
+			public bool DeviceRequest(string desc, byte commandId, byte[] data)
+			{
+				byte[] buf = new byte[outputReportByteLength];
+				buf[0] = outputReportId;
+				buf[1] = commandId;
+				data.CopyTo(buf, 2);
+				return WriteUSB(desc, buf, 100);
+			}
+
+			// Send a request, and await a reply matching the request ID
+			public bool DeviceQuery(string desc, byte commandId, byte[] requestData,
+				out byte[] replyData, int maxWait_ms)
+			{
+				return DeviceQuery(desc, commandId, requestData, out replyData,
+					buf => buf[1] == commandId, maxWait_ms);
+			}
+
+			// Send a request, and await a reply matching caller-defined criteria
+			public bool DeviceQuery(string desc, byte commandId, byte[] requestData, 
+				out byte[] replyData, Func<byte[], bool> matchReply, int maxWait_ms)
+			{
+				// presume we won't have any reply to return
+				replyData = null;
+
+				// send the request
+				if (!DeviceRequest(desc, commandId, requestData))
+					return false;
+
+				// keep going until we hit the time limit
+				var endTime = DateTime.Now.AddMilliseconds(maxWait_ms);
+				for (;;)
+				{
+					// stop if we've reached the time limit
+					var now = DateTime.Now;
+					if (now > endTime) 
+						break;
+
+					// read a buffer; abort on error
+					var buf = ReadUSB((uint)(endTime - now).TotalMilliseconds);
+					if (buf == null)
+						break;
+
+					// if it passes the condition, return it as the result
+					if (matchReply(buf))
+					{
+						replyData = buf;
+						return true;
+					}
+				}
+
+				// reply not matched
+				return false;
+			}
+
 			public IntPtr fp;                       // file handle to USB device
 			public string path;                     // device file system path
 			public string name;                     // product name string reported by device
@@ -739,9 +883,14 @@ namespace DirectOutput.Cab.Out.PSPico
 			public int protocolVersion;             // Pinscape Pico Feedback Controller protocol version, from interface signature string
 			public ushort unitNo;                   // Pinscape Pico unit number, from device info query
 			public String unitName;                 // Pinscape Pico unit name, from device info query
+			public byte mxUnitNum;                  // DOF MX Controller unit number, if MX ports are configured, 30-39
 			public String hardwareID;               // Pico hardware ID, as a 16-hex-digit number encoded from the binary byte string
 			public int plungerType;                 // plunger type code
+			public int ledWizUnitMask;              // legacy LedWiz interface unit mask (not used in DOF)
+			public int nudgeRange;                  // accelerometer range, in Earth gravity ("g") units
 			public int numOutputs;                  // number of output ports, from device info query
+			public string firmwareVersion;          // firmware version, in major.minor.patch format
+			public int firmwareVersionInt;          // firmware version in 32-bit format, 0x01020300 for 1.2.3
 			public byte inputReportId;              // HID report ID for input report (device to host)
 			public byte outputReportByteLength;     // HID input report byte length (including HID report ID prefix byte)
 			public byte outputReportId;             // HID report ID for output report (host to device)
@@ -812,19 +961,67 @@ namespace DirectOutput.Cab.Out.PSPico
 						HIDImports.HidP_GetCaps(preparsedData, ref caps);
 
 						// The Feedback Controller interface is defined as a private
-						// vendor-defined interface, Usage Page 0x06 (Generic Device),
-						// usage 0x00 (Undefined), and it has 64-byte IN/OUT reports.
-						if (caps.UsagePage == 0x06 && caps.Usage == 0x00
-							&& caps.InputReportByteLength == 64 && caps.OutputReportByteLength == 64)
+						// vendor-defined interface, with one of the following HID
+						// Usage signatures:
+						//
+						//   Usage Page 0x0006 (Generic Device), Usage 0x00 (Undefined)
+						//   Usage Page 0xFF06 (Vendor-Defined), Usage 0x01
+						//
+						// These Usage codes aren't uniquely reserved in the official
+						// HID specifications for the Pinscape Pico Feedback Controller
+						// Interface, so it's possible that devices from other vendors
+						// could expose unrelated interfaces with identical Usage
+						// signatures.  In most cases, this wouldn't matter, since we
+						// could positively identify the device type itself from the
+						// USB VID/PID codes; but this isn't possible with Pinscape
+						// Pico, since the VID/PID codes are fully user-configurable.
+						// We therefore have to rely on the interface signature to be
+						// sure we actually have a Pinscape Feedback Controller here.
+						// To avoid false positives on the usage code, also check the
+						// report sizes: the Feedback Controller interface has 64-byte
+						// IN and OUT report sizes.  If these initial checks pass, we
+						// will proceed to check the interface's Usage String, which
+						// will positively identify it as a Feedback Controller (or
+						// positively identify it as NOT a Feedback Controller, in
+						// the event that the initial tests do in fact yield a false
+						// positive).
+						//
+						// The reason we must check two Usage signatures (0x06/0x00,
+						// 0xFF06/0x01) is that the first signature, which was
+						// originally the only signature, creates problems on newer
+						// versions of MacOS, where a privileged OS subsystem takes
+						// exclusive control of any HID device with a Usage code
+						// in the non-vendor range, preventing user-space programs
+						// from accessing (or even enumerating) the device.  To
+						// work around this MacOS issue, the interface definition
+						// was later modified to allow the second signature, which
+						// is in the HID Usage range reserved for Vendor-Defined
+						// codes, which the problematic MacOS subsystem ignores.
+						// To maintain compatibility with existing deployments, the
+						// change to the interface definition allows a device to
+						// display EITHER usage code, so both codes are now valid
+						// signatures for the interface, hence host-side programs
+						// such as DOF must recognize both (and can simply treat
+						// them as equivalent).
+						if (((caps.UsagePage == 0x06 && caps.Usage == 0x00)
+							|| (caps.UsagePage == 0xFF06 && caps.Usage == 0x01))
+							&& caps.InputReportByteLength == 64 
+							&& caps.OutputReportByteLength == 64)
 						{
-							// It's a match so far, but Generic/Undefined is too vague
-							// to positively identify a Pinscape Pico; this usage code
-							// just means that it's special to the device, so other,
-							// unrelated devices could just as well have their own
-							// special interfaces.  To positively identify a Pinscape
-							// Pico Feedback Interface, we need to check the Usage
-							// String on its input interface, which is a unique string
-							// that identifies this specific interface.
+							// It's a match so far, but Generic/Undefined (or
+							// Vendor-Defined) is too vague to positively identify the
+							// Pinscape interface; this usage code just means that it's
+							// not one of the pre-defined USB HID interfaces, so other,
+							// unrelated devices could just as well use it for their
+							// own, unrelated purposes.  Fortunately, there is an
+							// additional identifier that will positive identify this
+							// as a Pinscape Pico Feedback Controller interface if
+							// present: the interface's Usage String.  The Feedback
+							// Controller interface defines a specific text string
+							// that the device must expose here; if the string is
+							// present and contains the correct text, it's virtually
+							// certain that this is a Feedback Controller interface
+							// and not some unrelated vendor-defined interface.
 							var bc = new HIDImports.HIDP_BUTTON_CAPS();
 							ushort numButtonCaps = 1;
 							uint gbStatus;
@@ -843,8 +1040,12 @@ namespace DirectOutput.Cab.Out.PSPico
 										// extract the protocol version from the string
 										int protocolVersion = int.Parse(m.Groups[1].Value);
 
+										// close the file - we need to re-open it in overlapped mode
+										HIDImports.CloseHandle(fp);
+										fp = System.IntPtr.Zero;
+
 										// add the device to our list
-										devices.Add(new Device(fp, diDetail.DevicePath, name,
+										devices.Add(new Device(IntPtr.Zero, diDetail.DevicePath, name,
 											attrs.VendorID, attrs.ProductID, attrs.VersionNumber, protocolVersion,
 											bc.ReportID, (byte)caps.InputReportByteLength,
 											bc.ReportID, (byte)caps.OutputReportByteLength));
