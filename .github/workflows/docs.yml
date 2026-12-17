@@ -50,7 +50,7 @@ jobs:
     - name: Copy XML documentation to expected location
       run: |
         mkdir -Force "bin\Release"
-        copy "bin\Debug\DirectOutput.xml" "bin\Release\DirectOutput.XML"
+        copy "bin\Debug\DirectOutput.xml" "bin\x86\Release\DirectOutput.XML"
         
     - name: Build DocumentationHelper
       run: |
