@@ -108,7 +108,7 @@ jobs:
           $content = Get-Content $sharedAssemblyInfo -Raw
           
           # Extract version using regex - looking for [assembly: AssemblyVersion("x.y.*")]
-          if ($content -match '\[assembly:\s*AssemblyVersion\("([0-9]+\.[0-9]+\.[0-9]+)\.\*"\)\]') {
+          if ($content -match '\[assembly:\s*AssemblyVersion\("([0-9]+\.[0-9]+)\.\*"\)\]') {
             $BASE_VERSION = $matches[1]
             Write-Host "Extracted base version from AssemblyInfo: $BASE_VERSION"
           } else {
