@@ -45,7 +45,13 @@ ShowUnInstDetails show
 RequestExecutionLevel user
 
 ; Version Info
-VIProductVersion "${PRODUCT_VERSION}.0"
+!getdllversion "bin\${BINDIR}\Release\DirectOutput.dll" appv_
+!define DOFVERSION "${appv_1}.${appv_2}.${appv_3}.${appv_4}"
+!verbose push
+!verbose 4
+!echo "Detected DirectOutput.dll embedded assembly version ${DOFVERSION}"
+!verbose pop
+VIProductVersion "${DOFVERSION}"
 VIAddVersionKey "ProductName" "${PRODUCT_NAME}"
 VIAddVersionKey "ProductVersion" "${PRODUCT_VERSION}"
 VIAddVersionKey "CompanyName" "${PRODUCT_PUBLISHER}"
