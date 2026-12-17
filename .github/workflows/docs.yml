@@ -49,7 +49,7 @@ jobs:
         
     - name: Copy XML documentation to expected location
       run: |
-        mkdir -Force "bin\Release"
+        mkdir -Force "bin\x86\Release"
         copy "bin\Debug\DirectOutput.xml" "bin\x86\Release\DirectOutput.XML"
         
     - name: Build DocumentationHelper
