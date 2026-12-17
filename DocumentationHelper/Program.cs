@@ -26,11 +26,19 @@ namespace DocumentationHelper
 
                 I.Type = T;
 
-                S += I.GetDocu();
+                try
+                {
+                    S += I.GetDocu();
+                }
+                catch (Exception ex)
+                {
+                    System.Console.Out.WriteLine($"Caught exception processing Toy type {T.Name}");
+                    throw ex;
+                }
 
-            }
+			}
 
-            S.WriteToFile(@"..\..\Documentation\64_Toys_BuiltIn.md");
+			S.WriteToFile(@"..\..\..\Documentation\64_Toys_BuiltIn.md");
 
 
             Types = new DirectOutput.General.TypeList(AppDomain.CurrentDomain.GetAssemblies().ToList().SelectMany(s => s.GetTypes()).Where(p => typeof(DirectOutput.FX.IEffect).IsAssignableFrom(p) && !p.IsAbstract));
@@ -45,11 +53,19 @@ namespace DocumentationHelper
 
                 I.Type = T;
 
-                S += I.GetDocu();
+				try
+				{
+					S += I.GetDocu();
+				}
+				catch (Exception ex)
+				{
+					System.Console.Out.WriteLine($"Caught exception processing Effect type {T.Name}");
+					throw ex;
+				}
 
             }
 
-            S.WriteToFile(@"..\..\Documentation\61_FX_BuiltIn.md");
+            S.WriteToFile(@"..\..\..\Documentation\61_FX_BuiltIn.md");
 
             Types = new DirectOutput.General.TypeList(AppDomain.CurrentDomain.GetAssemblies().ToList().SelectMany(s => s.GetTypes()).Where(p => typeof(DirectOutput.Cab.Out.IOutputController).IsAssignableFrom(p) && !p.IsAbstract));
 
@@ -62,11 +78,19 @@ namespace DocumentationHelper
 
                 I.Type = T;
 
-                S += I.GetDocu();
+				try
+				{
+					S += I.GetDocu();
+				}
+				catch (Exception ex)
+				{
+                    System.Console.Out.WriteLine($"Caught exception processing output controller type {T.Name}");
+                    throw ex;
+				}
 
             }
 
-            S.WriteToFile(@"..\..\Documentation\66_OutputControllers_BuiltIn.md");
+            S.WriteToFile(@"..\..\..\Documentation\66_OutputControllers_BuiltIn.md");
 
 
 

@@ -96,6 +96,11 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 			this.Number = Number;
 		}
 
+		// default constructor is required for documentation builder
+		public PinscapePicoMX()
+		{
+		}
+
 		// unit number
 		private object NumberUpdateLocker = new object();
 		private int _Number = -1;
