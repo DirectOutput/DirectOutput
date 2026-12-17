@@ -72,7 +72,12 @@ using System.Runtime.InteropServices;
 // common setup problem users have is mismatched components, so let's try to
 // make things easier on users by using consistent component IDs.
 //
-[assembly: AssemblyVersion("3.3.0.*")]
+// !!!!!!!!!!!!!!!
+// IMPORTANT: FORMAT ***MUST*** BE "x.y.*"
+// DO NOT remove the star
+// DO NOT change this to x.y.z.*
+// !!!!!!!!!!!!!!!
+[assembly: AssemblyVersion("3.3.*")]  // MUST BE x.y.* format, DO NOT USE x.y.z.*
 
 
 // DOF-wide settings
