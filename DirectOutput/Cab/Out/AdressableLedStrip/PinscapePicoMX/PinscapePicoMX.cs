@@ -60,6 +60,7 @@ using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing.Imaging;
 using System.IO;
 using System.IO.Ports;
@@ -146,7 +147,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 		}
 
 		// update pacing
-		DateTime lastUpdateStartTime = DateTime.MinValue;
+		long lastUpdateStartTime = 0;
 		protected int deviceRefreshCycleTimeMs = 16;
 
 		// Number of configured outputs.  This is the total number of color
@@ -177,18 +178,18 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 
 		protected override void UpdateOutputs(byte[] newOutputValues)
 		{
-			double dt = (DateTime.Now - lastUpdateStartTime).TotalMilliseconds;
+			double dt = TimeSpan.FromTicks(Stopwatch.GetTimestamp() - lastUpdateStartTime).TotalMilliseconds;
 			if (dt >= deviceRefreshCycleTimeMs)
 			{
 				// update the start time
-				lastUpdateStartTime = DateTime.Now;
+				lastUpdateStartTime = Stopwatch.GetTimestamp();
 
 				// send the data
 				if (SendUpdateOutputs(newOutputValues))
 				{
 					// updates were sent - collect statistics
 					numUpdateCycles += 1;
-					var sendTime = (DateTime.Now - lastUpdateStartTime);
+					var sendTime = TimeSpan.FromTicks(Stopwatch.GetTimestamp() - lastUpdateStartTime);
 					cumulativeSendTime += sendTime;
 					if (sendTime > maxSendTime)
 						maxSendTime = sendTime;
@@ -725,16 +726,17 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 									Array.Copy(fBuf, 4, data, (seq - 1) * 60, seq == 5 ? 16 : 60);
 
 									// read the remaining sections
-									var endTime = DateTime.Now.AddMilliseconds(100);
+									const int timeout_ms = 100;
+									var endTime = Stopwatch.GetTimestamp() + (Stopwatch.Frequency * timeout_ms / 1000);
 									while (completed != 0x1F)
 									{
 										// check for timeout
-										var now = DateTime.Now;
+										var now = Stopwatch.GetTimestamp();
 										if (now > endTime)
 											break;
 
 										// read another packet
-										var dBuf = Device.ReadUSB((uint)(endTime - now).TotalMilliseconds);
+										var dBuf = Device.ReadUSB((uint)TimeSpan.FromTicks(endTime - now).TotalMilliseconds);
 										if (dBuf != null && dBuf[1] == 0x04 && dBuf[2] == fadingCurveID && dBuf[3] >= 1 && dBuf[3] <= 5)
 										{
 											seq = dBuf[3];
