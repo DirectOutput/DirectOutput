@@ -75,6 +75,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
+using System.Xml.Serialization;
 using static DirectOutput.Cab.Out.AdressableLedStrip.UMXDevice;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -896,6 +897,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 		}
 
 		// The underlying Pinscape Pico device
+		[XmlIgnore]
 		public PinscapePico.Device Device
 		{
 			get { return _Device; }
