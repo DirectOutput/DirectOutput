@@ -396,7 +396,6 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 				{
 					// no space left - flush the current packet
 					SendMXUpdateMessage(data, dataIndex);
-					//LogMXMessage(data, dataIndex);
 
 					// start a new one
 					data.Fill<byte>(0);
@@ -434,7 +433,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 				{
 					// count 64-16383 takes two bytes, with bit 0x40 set in first
 					// byte to flag the long count
-					data[dataIndex++] = (byte)((cnt & 0x3F) | repeating | 0x80);
+					data[dataIndex++] = (byte)((cnt & 0x3F) | repeating | 0x40);
 					data[dataIndex++] = (byte)((cnt >> 6) & 0xFF);
 				}
 
@@ -452,10 +451,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 
 			// flush the last update
 			if (dataIndex != 0)
-			{
 				SendMXUpdateMessage(data, dataIndex);
-				//LogMXMessage(data, dataIndex);
-			}
 
 			// return true if there were any updates to send
 			return updates.Count != 0;
@@ -472,7 +468,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 			cumulativeUpdateBytes += (uint)bytesUsed;
 
 			// log it (uncomment for debugging)
-			//LogMXMessage(data, bytesUsed);
+			// LogMXMessage(data, bytesUsed);
 		}
 
 		// log an MX value update for debugging
