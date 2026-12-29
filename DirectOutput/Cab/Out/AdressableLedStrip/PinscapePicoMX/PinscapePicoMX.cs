@@ -467,7 +467,7 @@ namespace DirectOutput.Cab.Out.AdressableLedStrip
 			cumulativeUpdateBytes += (uint)bytesUsed;
 
 			// log it (uncomment for debugging)
-			LogMXMessage(data, bytesUsed);
+			// LogMXMessage(data, bytesUsed);
 		}
 
 		// log an MX value update for debugging
