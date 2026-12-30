@@ -253,7 +253,8 @@ namespace DirectOutput
                 {
                     Write("EXCEPTION: Message: {0} --> {1}".Build(E.GetType().Name, E.Message));
 
-                    foreach (string S in E.StackTrace.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries))
+                    // an exception that has not been thrown yet has no stack trace
+                    foreach (string S in (E.StackTrace ?? "").Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries))
                         Write("EXCEPTION: Stack trace: {0}".Build(S));
 
                     if (E.TargetSite != null)

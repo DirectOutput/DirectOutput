@@ -263,7 +263,6 @@ namespace DirectOutput.Cab
             }
             catch (Exception E)
             {
-                Log.Exception("Could not load cabinet config from {0}.".Build(FileName), E);
                 throw new Exception("Could not read cabinet config file {0}.".Build(FileName), E);
             }
 
@@ -320,7 +319,6 @@ namespace DirectOutput.Cab
                     
                     Exception Ex = new Exception("Could not deserialize the cabinet config from XML data.", E);
                     Ex.Data.Add("XML Data", ConfigXml);
-                    Log.Exception("Could not load cabinet config from XML data.", Ex);
                     throw Ex;
                 }
             }
