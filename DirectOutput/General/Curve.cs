@@ -258,17 +258,21 @@ namespace DirectOutput.General
         {
             if (reader.LocalName == GetType().Name)
             {
-                while (reader.Read())
+                bool isEmpty = reader.IsEmptyElement;
+                reader.ReadStartElement();
+                if (isEmpty) return;
+
+                while (reader.MoveToContent() == XmlNodeType.Element)
                 {
                     switch (reader.LocalName)
                     {
                         case "Name":
 
-                            Name = reader.ReadString();
+                            Name = reader.ReadElementContentAsString();
                             break;
                         case "Curve":
 
-                            string XmlData = reader.ReadString();
+                            string XmlData = reader.ReadElementContentAsString();
 
                             CurveTypeEnum CurveType = CurveTypeEnum.Linear;
 
@@ -285,7 +289,7 @@ namespace DirectOutput.General
                                     int Cnt = V.Count(Value => !Value.IsUInt() || Value.ToUInt() > 255);
                                     if (Cnt == 0)
                                     {
-                                        for (int i = 0; i < 255; i++)
+                                        for (int i = 0; i < 256; i++)
                                         {
                                             Data[i] = (byte)V[i].ToInteger();
                                         }
@@ -309,10 +313,12 @@ namespace DirectOutput.General
                             }
                             break;
                         default:
+                            reader.Skip();
                             break;
                     }
 
                 }
+                reader.ReadEndElement();
             }
         }
 
