@@ -14,6 +14,7 @@ using DirectOutput.Table;
 using System.Runtime.InteropServices;
 
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using DirectOutput.Cab.Overrides;
 
 namespace DirectOutput
@@ -95,6 +96,51 @@ namespace DirectOutput
 
 
         #region Init & Finish
+
+        /// <summary>
+        /// Writes to the log that the cabinet config file could not be loaded, what is wrong with it and how to fix it.
+        /// </summary>
+        /// <param name="Filename">The cabinet config file.</param>
+        /// <param name="E">The exception that occurred when loading the file.</param>
+        private static void LogCabinetConfigError(string Filename, Exception E)
+        {
+            // the innermost exception has the actual reason, the XML serializer only adds the position in the file
+            string Position = "";
+            Exception Cause = E;
+            while (Cause.InnerException != null)
+            {
+                Cause = Cause.InnerException;
+                Match M = Regex.Match(Cause.Message, @"\((\d+), (\d+)\)");
+                if (Cause is InvalidOperationException && M.Success)
+                    Position = "line {0}, position {1}".Build(M.Groups[1].Value, M.Groups[2].Value);
+            }
+
+            // the message can contain all 256 values of a curve
+            string Reason = Cause.Message.Length > 200 ? Cause.Message.Substring(0, 200) + "..." : Cause.Message;
+
+            Log.Warning("The cabinet config file could not be loaded: {0}".Build(Filename));
+            Log.Warning("The controllers and toys set up in this file will not work. DOF only uses the devices it can detect by itself.");
+            if (Cause is IOException || Cause is UnauthorizedAccessException)
+            {
+                Log.Warning("What is wrong: the file can't be read. {0}".Build(Reason));
+                Log.Warning("How to fix it: close other programs that use the file, check that your Windows user is allowed to read it, and start the table again.");
+            }
+            else if (new FileInfo(Filename).Length == 0)
+            {
+                Log.Warning("What is wrong: the file is empty.");
+                Log.Warning("How to fix it: put back a copy of the file or create it again, and start the table again.");
+            }
+            else if (Position != "")
+            {
+                Log.Warning("What is wrong: there is a mistake in the file at or just before {0}. {1}".Build(Position, Reason));
+                Log.Warning("How to fix it: open the file in a text editor, correct the mistake around that line, save the file and start the table again.");
+            }
+            else
+            {
+                Log.Warning("What is wrong: {0}".Build(Reason));
+                Log.Warning("How to fix it: open the file in a text editor, correct the mistake, save the file and start the table again.");
+            }
+        }
 
         /// <summary>
         /// Configures the Pinball object.<br/>
@@ -205,7 +251,7 @@ namespace DirectOutput
                         }
                         catch (Exception E)
                         {
-                            Log.Exception("A exception occurred when loading cabinet config file: {0}".Build(CCF.FullName), E);
+                            LogCabinetConfigError(CCF.FullName, E);
                         }
                     }
                     else
