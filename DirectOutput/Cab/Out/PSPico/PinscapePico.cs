@@ -30,6 +30,10 @@ namespace DirectOutput.Cab.Out.PSPico
 	/// DOF can automatically detect connected Pinscape Pico units (by scanning the set of live HID instances)
 	/// and configure them for use with the framework.  No manual user configuration is required to use these
 	/// devices.
+	///
+	/// If auto configuration is disabled, a PinscapePico section alone does not light anything.  The cabinet
+	/// configuration also needs a LedWizEquivalent toy which assigns the columns of the ini file to the outputs
+	/// of the controller.  Its LedWizNumber is the unit number plus 119, so unit 1 uses directoutputconfig120.ini.
 	/// </summary>
 	public class PinscapePico : OutputControllerFlexCompleteBase
 	{
