@@ -112,6 +112,7 @@ namespace DocumentationHelper
                 }
 
                 Xml = Xml.Substring(Xml.IndexOf("\n") + 1);
+                Xml = Xml.Replace("<Number>-1</Number>", "<Number>1</Number>").Replace("<Id>-1</Id>", "<Id>1</Id>");
             }
             catch { }
 

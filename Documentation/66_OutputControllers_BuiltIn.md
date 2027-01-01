@@ -131,7 +131,7 @@ A configuration section for DudesCab might resemble the following structure:
 <DudesCab>
   <Name>Name of DudesCab</Name>
   <NumberOfOutputs>1</NumberOfOutputs>
-  <Number>-1</Number>
+  <Number>1</Number>
   <MinCommandIntervalMs>1</MinCommandIntervalMs>
 </DudesCab>
 ~~~~~~~~~~~~~
@@ -241,7 +241,7 @@ A configuration section for LedWiz might resemble the following structure:
 ~~~~~~~~~~~~~{.xml}
 <LedWiz>
   <Name>Name of LedWiz</Name>
-  <Number>-1</Number>
+  <Number>1</Number>
   <MinCommandIntervalMs>10</MinCommandIntervalMs>
 </LedWiz>
 ~~~~~~~~~~~~~
@@ -354,7 +354,7 @@ A configuration section for PacLed64 might resemble the following structure:
   <Name>Name of PacLed64</Name>
   <MinUpdateIntervalMs>10</MinUpdateIntervalMs>
   <FullUpdateThreshold>30</FullUpdateThreshold>
-  <Id>-1</Id>
+  <Id>1</Id>
 </PacLed64>
 ~~~~~~~~~~~~~
 \subsection use_DirectOutput_Cab_Out_Pac_PacLed64_properties Properties
@@ -400,7 +400,7 @@ A configuration section for PacUIO might resemble the following structure:
 ~~~~~~~~~~~~~{.xml}
 <PacUIO>
   <Name>Name of PacUIO</Name>
-  <Id>-1</Id>
+  <Id>1</Id>
 </PacUIO>
 ~~~~~~~~~~~~~
 \subsection use_DirectOutput_Cab_Out_Pac_PacUIO_properties Properties
@@ -665,7 +665,7 @@ A configuration section for Pinscape might resemble the following structure:
 <Pinscape>
   <Name>Name of Pinscape</Name>
   <NumberOfOutputs>1</NumberOfOutputs>
-  <Number>-1</Number>
+  <Number>1</Number>
   <MinCommandIntervalMs>1</MinCommandIntervalMs>
 </Pinscape>
 ~~~~~~~~~~~~~
@@ -712,6 +712,10 @@ DOF can automatically detect connected Pinscape Pico units (by scanning the set 
 and configure them for use with the framework.  No manual user configuration is required to use these
 devices.
 
+If auto configuration is disabled, a PinscapePico section alone does not light anything.  The cabinet
+configuration also needs a LedWizEquivalent toy which assigns the columns of the ini file to the outputs
+of the controller.  Its LedWizNumber is the unit number plus 119, so unit 1 uses directoutputconfig120.ini.
+
 
 
 \subsection use_DirectOutput_Cab_Out_PSPico_PinscapePico_samplexml Sample XML
@@ -722,7 +726,7 @@ A configuration section for PinscapePico might resemble the following structure:
 <PinscapePico>
   <Name>Name of PinscapePico</Name>
   <NumberOfOutputs>1</NumberOfOutputs>
-  <Number>-1</Number>
+  <Number>1</Number>
   <MinCommandIntervalMs>1</MinCommandIntervalMs>
 </PinscapePico>
 ~~~~~~~~~~~~~
